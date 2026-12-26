@@ -1,0 +1,17 @@
+AxonHub
+Copyright 2026 looplj
+
+AxonHub Licensing Overview:
+1. Priority: If a specific file contains a different license header, the terms in that header take precedence for that file.
+2. Scope: The `llm/` directory in this project is licensed under the GNU Lesser General Public License version 3.0 (LGPL-3.0). See `llm/LICENSE` for details.
+3. Scope: The `llm/bedrock/` directory in this project is copied from anthropic-sdk-go. See `llm/bedrock/NOTICE` for details.
+4. General: All other parts of this project are licensed under the Apache License, Version 2.0, unless otherwise specified. See `LICENSE` for the full license text.
+
+Wivre modifications, 2026
+Based on the AxonHub snapshot at 6a11623f8f9b77339b3a3f7154dc701bec9448fe.
+Changes include the project namespace, branding, administration interface,
+desktop gateway selection, Android management client, storage policies,
+signed plugin catalogs, developer tooling, test fixtures and documentation.
+The frontend also includes shadcn-admin under the MIT License. See frontend/NOTICE.
+The source bundle includes llm/LICENSE and the associated llm/COPYING.
+The Wivre brand and supplied artwork are identified separately from code.
