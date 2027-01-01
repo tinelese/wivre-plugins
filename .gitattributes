@@ -1,5 +1,6 @@
 *.axplugin binary
+*.wivplug binary
 registry.json -text
 registry.json.sig -text
 registry.pub -text
-plugins/** text eol=lf
+plugins/** text=auto eol=lf

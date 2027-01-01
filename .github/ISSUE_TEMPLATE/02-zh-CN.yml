@@ -1,0 +1,66 @@
+name: "简体中文 · 插件市场"
+description: "反馈故障、建议新插件或改进文档。"
+body:
+  - type: markdown
+    attributes:
+      value: "此表单公开可见。请删去凭据、请求正文、用户数据和内部地址。安全问题请按[私密报告指引](https://github.com/tinelese/wivre/blob/main/SECURITY.md)提交。"
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "问题类型"
+      options:
+        - "安装或升级"
+        - "插件行为"
+        - "索引或签名"
+        - "新插件或改进建议"
+        - "文档或翻译"
+        - "使用咨询"
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: "插件、版本或页面"
+      description: "填写插件 ID 和版本、页面链接或建议的使用场景。"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Wivre 版本与环境"
+      description: "请注明网关版本、平台和部署方式，省略内部主机名。"
+    validations:
+      required: false
+  - type: dropdown
+    id: source
+    attributes:
+      label: "安装来源"
+      options:
+        - "随附的离线目录"
+        - "本仓库在线目录"
+        - "自建目录"
+        - "手动上传"
+        - "不适用或不确定"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "复现步骤或使用场景"
+      description: "请用模拟数据描述最小示例。建议类问题请说明当前做法和想完成的任务。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "实际和预期结果"
+      description: "如有报错，保留脱敏后的原文。如为建议，请说明如何确认达到预期。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "简体中文 · 隐私检查"
+      options:
+        - label: "我已从内容及附件中移除密钥、个人资料和其他私密数据。"
+          required: true

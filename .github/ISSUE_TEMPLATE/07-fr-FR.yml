@@ -1,0 +1,66 @@
+name: "Français · Catalogue d’extensions"
+description: "Signaler un problème, proposer une extension ou améliorer la documentation."
+body:
+  - type: markdown
+    attributes:
+      value: "Ce formulaire est public. Retirez les identifiants, le contenu des requêtes, les données des utilisateurs et les URL privées. Pour une question de sécurité, suivez la [procédure de signalement privé](https://github.com/tinelese/wivre/blob/main/SECURITY.md)."
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Sujet"
+      options:
+        - "Installation ou mise à jour"
+        - "Comportement d’une extension"
+        - "Index ou signature"
+        - "Nouvelle extension ou amélioration"
+        - "Documentation ou traduction"
+        - "Question d’utilisation"
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: "Extension, version ou page"
+      description: "Indiquez l’identifiant et la version de l’extension, le lien de la page ou l’usage proposé."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Version de Wivre et environnement"
+      description: "Indiquez la version de la passerelle, la plateforme et le mode de déploiement. Omettez les noms d’hôtes internes."
+    validations:
+      required: false
+  - type: dropdown
+    id: source
+    attributes:
+      label: "Source"
+      options:
+        - "Catalogue hors ligne intégré"
+        - "Catalogue en ligne de ce dépôt"
+        - "Catalogue autohébergé"
+        - "Importation manuelle"
+        - "Sans objet ou inconnu"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "Étapes de reproduction ou cas d’usage"
+      description: "Donnez un exemple minimal avec des données fictives. Pour une proposition, précisez votre objectif et votre méthode actuelle."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Résultats observés et attendus"
+      description: "Joignez le message d’erreur expurgé si nécessaire. Pour une proposition, expliquez comment vérifier le résultat."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Français · Confidentialité"
+      options:
+        - label: "J’ai retiré les secrets et les données personnelles ou privées du rapport et des pièces jointes."
+          required: true

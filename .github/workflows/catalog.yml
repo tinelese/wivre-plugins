@@ -1,7 +1,9 @@
 name: Verify catalog
 on: [push, pull_request, workflow_dispatch]
+
 permissions:
   contents: read
+
 jobs:
   snapshot:
     runs-on: ubuntu-24.04
@@ -10,4 +12,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: python3 -I scripts/verify.py
+      - name: Verify release and archive signatures, packages and sources
+        run: python3 -I scripts/verify.py
+      - name: Check localized guides, package links and issue forms
+        run: python3 -I scripts/check_docs.py
+      - name: Parse the issue chooser and every localized form
+        run: |
+          ruby -ryaml - .github/ISSUE_TEMPLATE/*.yml <<'RUBY'
+          ARGV.each do |file|
+            template = YAML.safe_load_file(file)
+            if File.basename(file) == "config.yml"
+              template.fetch("contact_links").each { |link| link.fetch("url") }
+              next
+            end
+            template.fetch("name")
+            template.fetch("description")
+            fields = template.fetch("body").filter_map { |field| field["id"] }
+            abort "Incomplete issue form #{file}" unless fields == %w[topic plugin environment source scenario result privacy]
+          end
+          RUBY

@@ -1,5 +1,7 @@
 *.key
 *.pem
+*.passphrase
+*.sealed.wivplug
 .env*
 /dist/
 /work/

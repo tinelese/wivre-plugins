@@ -1,0 +1,66 @@
+name: "Español · Catálogo de complementos"
+description: "Informa de un problema, sugiere un complemento o mejora la documentación."
+body:
+  - type: markdown
+    attributes:
+      value: "Este formulario es público. Elimina credenciales, cuerpos de solicitudes, datos de usuarios y URL privadas. Para cuestiones de seguridad, consulta las [instrucciones de comunicación privada](https://github.com/tinelese/wivre/blob/main/SECURITY.md)."
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Tema"
+      options:
+        - "Instalación o actualización"
+        - "Comportamiento de un complemento"
+        - "Índice o firma"
+        - "Nuevo complemento o mejora"
+        - "Documentación o traducción"
+        - "Consulta de uso"
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: "Complemento, versión o página"
+      description: "Indica el ID y la versión del complemento, el enlace a la página o el uso propuesto."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Versión y entorno de Wivre"
+      description: "Incluye la versión de la pasarela, la plataforma y el método de despliegue. Omite los nombres internos de los servidores."
+    validations:
+      required: false
+  - type: dropdown
+    id: source
+    attributes:
+      label: "Fuente"
+      options:
+        - "Catálogo sin conexión incluido"
+        - "Catálogo en línea de este repositorio"
+        - "Catálogo propio"
+        - "Carga manual"
+        - "No corresponde o no lo sé"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "Pasos para reproducirlo o caso de uso"
+      description: "Usa un ejemplo mínimo con datos ficticios. Para una propuesta, explica qué quieres hacer y cómo lo haces hoy."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Resultado observado y esperado"
+      description: "Incluye el mensaje de error sin datos privados, si lo hay. Si es una propuesta, explica cómo se comprobaría."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Español · Privacidad"
+      options:
+        - label: "He eliminado los secretos y los datos personales o privados del informe y de los archivos adjuntos."
+          required: true

@@ -1,0 +1,66 @@
+name: "日本語 · プラグインカタログ"
+description: "不具合の報告、プラグインの提案、ドキュメントの改善に使えます。"
+body:
+  - type: markdown
+    attributes:
+      value: "このフォームは公開されます。認証情報、リクエスト本文、利用者データ、内部 URL は削除してください。セキュリティ上の問題は[非公開での報告手順](https://github.com/tinelese/wivre/blob/main/SECURITY.md)をご覧ください。"
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "お問い合わせの種類"
+      options:
+        - "インストールまたは更新"
+        - "プラグインの動作"
+        - "インデックスまたは署名"
+        - "新しいプラグインや改善の提案"
+        - "ドキュメントまたは翻訳"
+        - "使い方の質問"
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: "プラグイン、バージョン、対象ページ"
+      description: "プラグイン ID とバージョン、ページへのリンク、または提案する用途を記入してください。"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Wivre のバージョンと環境"
+      description: "ゲートウェイのバージョン、OS、導入方法を記入し、内部ホスト名は省いてください。"
+    validations:
+      required: false
+  - type: dropdown
+    id: source
+    attributes:
+      label: "配信元"
+      options:
+        - "同梱のオフラインカタログ"
+        - "このリポジトリのオンラインカタログ"
+        - "自前のカタログ"
+        - "手動アップロード"
+        - "該当なし、または不明"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "再現手順または利用場面"
+      description: "架空のデータで最小限の例を示してください。提案の場合は目的と現在の手順を説明してください。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "実際の結果と期待する結果"
+      description: "エラーがある場合は機密情報を伏せた原文を添えてください。提案の場合は動作を確認する方法を示してください。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "日本語 · 公開前の確認"
+      options:
+        - label: "本文と添付ファイルから秘密情報、個人情報、非公開データを削除しました。"
+          required: true

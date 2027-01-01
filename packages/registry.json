@@ -1,0 +1,59 @@
+{
+  "expires": "2027-04-01T10:56:18Z",
+  "generatedAt": "2027-01-01T10:56:18Z",
+  "plugins": [
+    {
+      "id": "wivre.alerts",
+      "name": "Failover alerts",
+      "description": "Notify a configured webhook target on channel failover. Never changes channel state.",
+      "versions": [
+        {
+          "axonhubVersion": "^1.0.0",
+          "sha256": "fd8192f524c0d283882f6bee86ae59f42e99842ac87e1b3c61a49b9bc6662c01",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-1.0.1.wivplug",
+          "version": "1.0.1"
+        }
+      ]
+    },
+    {
+      "id": "wivre.deepseek",
+      "name": "DeepSeek",
+      "description": "OpenAI-compatible channel preset. Add your own API key in Channels. Verify model IDs with your provider.",
+      "versions": [
+        {
+          "axonhubVersion": "^1.0.0",
+          "sha256": "431b67793f61292eb393bf1bba1b82a7e733f3645fc88b7000cbac79de759ac6",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-1.1.1.wivplug",
+          "version": "1.1.1"
+        }
+      ]
+    },
+    {
+      "id": "wivre.diagnostics",
+      "name": "Request diagnostics",
+      "description": "Recent request outcomes and token counts. No prompt or response bodies.",
+      "versions": [
+        {
+          "axonhubVersion": "^1.0.0",
+          "sha256": "173f65c79bdc7b1ab73d477bef13829d0eb694a48fae3dcd05c858d0287f07b2",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-1.0.1.wivplug",
+          "version": "1.0.1"
+        }
+      ]
+    },
+    {
+      "id": "wivre.quota",
+      "name": "Quota overview",
+      "description": "View reported provider availability and reset times without retrieving API keys.",
+      "versions": [
+        {
+          "axonhubVersion": "^1.0.0",
+          "sha256": "5d3e8163e3d6b5110c61e36488fbfd28a8c9c46a7bdfd5d718095cb4a95f77e7",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-1.0.1.wivplug",
+          "version": "1.0.1"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

@@ -1,58 +1,85 @@
-# 开发第一个 Wivre 插件
+# Build a provider preset
 
-[目录](../README.md) · [发布到自建市场](registry.md) · [接口参考](https://github.com/tinelese/wivre/blob/main/docs/zh/development/plugins.md)
+**English** · [简体中文](develop.zh-CN.md) · [日本語](develop.ja-JP.md) · [한국어](develop.ko-KR.md) · [Русский](develop.ru-RU.md) · [Español](develop.es-ES.md) · [Français](develop.fr-FR.md)
 
-以一个供应商预设为例。用户选择它后，新增渠道的表单会自动填好服务地址、协议和模型。预设只需要清单，无需 JavaScript、网络权限或密钥。
+[Catalog](../README.md) · [Publish an update](registry.md) · [Contribute](../CONTRIBUTING.md)
 
-## 1. 创建项目
+A provider preset fills in the protocol, endpoint and models when someone creates a channel. This example uses one JSON file, no JavaScript and no credentials. You can check the result without making a request.
 
-从 [Wivre 发布页](https://github.com/tinelese/wivre/releases)下载与测试网关匹配的 CLI 包并校验 SHA-256。把 `wivre-plugin` 加入 PATH。在空目录执行以下命令。
+## 1. Create the project
+
+Get the CLI archive for your test gateway from [Wivre releases](https://github.com/tinelese/wivre/releases), check its SHA-256 and put `wivre-plugin` on your PATH. Use a version whose help lists `.wivplug`. Run this command in an empty working directory.
 
 ```sh
 wivre-plugin init ./sample example.provider
 ```
 
-把 `sample/manifest.json` 改成下面的内容。使用自己控制的命名空间，发布后保持 ID 稳定。这里保留了无效域名，方便在没有真实账号的情况下检查表单。
+The generated `sample/manifest.json` should describe this preset. Keep the example URL for the exercise.
 
 ```json
 {
   "schemaVersion": 1,
   "id": "example.provider",
-  "name": "Example",
+  "name": "My provider",
   "version": "1.0.0",
   "axonhubVersion": "^1.0.0",
   "pluginApiVersion": 1,
-  "providers": [{
-    "id": "chat",
-    "name": "Example Chat",
-    "protocol": "openai",
-    "baseURL": "https://example.invalid/v1",
-    "models": ["example-chat"]
-  }]
+  "providers": [
+    {
+      "id": "default",
+      "name": "My provider",
+      "protocol": "openai",
+      "baseURL": "https://example.invalid/v1",
+      "models": ["example-model"]
+    }
+  ]
 }
 ```
 
-`axonhubVersion` 是兼容范围字段名，`pluginApiVersion` 标识插件接口版本。沿用原字段名。服务地址和模型 ID 应与供应商文档逐字一致。真实凭据只在创建渠道时填写。
+Choose a unique lowercase dotted ID before distributing your own preset. Keep it stable across versions. `axonhubVersion` is the format’s compatibility field for the gateway’s base version. `pluginApiVersion` identifies the plugin API. For a real provider, copy the HTTPS endpoint and exact model IDs from its documentation. Choose `openai` or `anthropic` as appropriate. Users add credentials in Channels.
 
-## 2. 检查、打包和试装
+## 2. Check and package
 
 ```sh
 wivre-plugin validate ./sample
 wivre-plugin test ./sample
-wivre-plugin pack ./sample ./example.provider-1.0.0.axplugin
+wivre-plugin pack ./sample ./example.provider-1.0.0.wivplug
 ```
 
-在可信源码上运行检查，工具会加载脚本。开发时可在另一终端运行 `wivre-plugin dev ./sample` 观察文件变化。打包后记录输出摘要，交付时用 `wivre-plugin verify ./example.provider-1.0.0.axplugin SHA256` 核对，将最后一个参数换成独立获取的摘要。
+`validate` and `test` both load the package through the gateway parser. Run them only on trusted code. `wivre-plugin dev ./sample` repeats the check as you edit. The parser checks declarations, resources and exports. You still need to exercise the behavior in Wivre.
 
-在一次性网关用所有者账号打开插件页，上传包，核对权限后启用。新增渠道，在左上角搜索 **Example Chat**，确认地址和模型与清单一致，然后取消。停用插件后重新打开新增渠道，预设应消失。要演练市场升级，请另用一个未手动安装此 ID 的工作区。
+`pack` creates a new file and prints the ID, version and SHA-256. To check a downloaded package, replace `SHA256` with its independently verified 64-character lowercase digest.
 
-## 3. 添加行为
+```sh
+wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
+```
 
-| 需求 | 参考实现 | 审查重点 |
-| --- | --- | --- |
-| 获取额度 | [供应商额度映射](https://github.com/tinelese/wivre/blob/main/docs/zh/quota.md) | 账户匹配、计量单位、过期时间 |
-| 展示页面 | [额度页](../plugins/wivre.quota/1.0.0/) | 最少读取权限、空数据和加载失败 |
-| 订阅事件 | [诊断](../plugins/wivre.diagnostics/1.0.0/) | 限制保留条数，避免写入请求正文和凭据 |
-| 发送通知 | [提醒](../plugins/wivre.alerts/1.0.0/) | 明确目标、去重和失败处理 |
+## 3. Confirm the result
 
-主入口使用 `plugin.js`，复用模块放在 `lib/`，页面资源放在 `ui/`。只声明实际需要的权限和网络目标。增加权限时，要在隔离网关演练拒绝授权和重新授权。更多示例见 [SDK](https://github.com/tinelese/wivre/blob/main/docs/zh/sdk.md)。
+1. As owner of a disposable gateway, open **Plugins → Upload package**, choose the file and review the permissions. Enable it in **Installed**.
+2. Start adding a channel. Select **My provider** and check for `openai`, `https://example.invalid/v1` and `example-model`. Cancel before entering credentials or sending a request.
+3. Disable the plugin and reopen the picker. The preset should disappear. Existing channels keep their saved values. Use a second gateway for the [catalog upgrade exercise](registry.md) so a manual upload cannot conflict with the source.
+
+## Extend the example
+
+The [quota view](../plugins/wivre.quota/1.0.1/) uses `read_channels`. The [event log](../plugins/wivre.diagnostics/1.0.1/) keeps a bounded history. [Failover alerts](../plugins/wivre.alerts/1.0.1/) coalesce repeated events before sending a webhook. Put the entry point in `plugin.js`, shared modules in `lib/` and page assets in `ui/`. Request only the permissions and network destinations you use.
+
+The gateway accepts up to 200 files, 5 MiB per package and per file, 20 MiB unpacked and 1 MiB for the root `plugin.js`. For a gateway requiring an older archive, use `wivre-plugin pack-legacy ./sample ./example.provider-1.0.0.axplugin` with a compatible CLI.
+
+## Optional private transfer
+
+To share a preview with one reviewer, generate a separate passphrase file outside the repository. Keep it readable only by the owner. Deliver it separately from the sealed package. Never use the catalog signing key as a passphrase.
+
+```sh
+wivre-plugin passgen ../review.passphrase
+wivre-plugin seal ./example.provider-1.0.0.wivplug ./review.sealed.wivplug ../review.passphrase
+```
+
+Replace `SEALED_SHA256` with the digest printed by `seal` and confirmed independently. The recipient can check the encrypted copy, unseal it, then compare the restored digest to the one from `pack`. Only the unsealed file can be installed or published. Never publish two formats under the same ID and version.
+
+```sh
+wivre-plugin verify ./review.sealed.wivplug SEALED_SHA256 ../review.passphrase
+wivre-plugin unseal ./review.sealed.wivplug ./review.wivplug ../review.passphrase
+```
+
+[Hooks, pages and permissions](https://github.com/tinelese/wivre/blob/main/docs/en/sdk.md) · [Provider quotas](https://github.com/tinelese/wivre/blob/main/docs/en/quota.md) · [API reference](https://github.com/tinelese/wivre/blob/main/docs/en/development/plugins.md)

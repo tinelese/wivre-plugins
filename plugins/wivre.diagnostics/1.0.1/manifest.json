@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "wivre.diagnostics",
+  "name": "Request diagnostics",
+  "version": "1.0.1",
+  "description": "Recent request outcomes and token counts. No prompt or response bodies.",
+  "axonhubVersion": "^1.0.0",
+  "pluginApiVersion": 1,
+  "events": [
+    "request.completed"
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "keep": {
+        "type": "integer",
+        "title": "Events to keep",
+        "description": "Newest records kept in this plugin's KV. Older keys are deleted.",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 20
+      }
+    }
+  },
+  "ui": {
+    "pages": [
+      {
+        "key": "log",
+        "entry": "ui/log/index.html",
+        "title": {
+          "en": "Request diagnostics",
+          "zh-CN": "请求诊断",
+          "ja-JP": "リクエスト診断",
+          "ko-KR": "요청 진단",
+          "ru-RU": "Диагностика запросов",
+          "es-ES": "Diagnóstico de solicitudes",
+          "fr-FR": "Diagnostic des requêtes"
+        }
+      }
+    ]
+  }
+}

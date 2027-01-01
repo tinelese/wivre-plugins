@@ -1,0 +1,66 @@
+name: "Русский · Каталог плагинов"
+description: "Сообщите об ошибке, предложите плагин или улучшение документации."
+body:
+  - type: markdown
+    attributes:
+      value: "Обращение будет опубликовано. Удалите учётные данные, тела запросов, сведения о пользователях и внутренние URL. О проблемах безопасности сообщайте [по закрытому каналу](https://github.com/tinelese/wivre/blob/main/SECURITY.md)."
+  - type: dropdown
+    id: topic
+    attributes:
+      label: "Тема"
+      options:
+        - "Установка или обновление"
+        - "Поведение плагина"
+        - "Индекс или подпись"
+        - "Новый плагин или улучшение"
+        - "Документация или перевод"
+        - "Вопрос об использовании"
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: "Плагин, версия или страница"
+      description: "Укажите идентификатор и версию плагина, ссылку на страницу или предполагаемый сценарий."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Версия Wivre и окружение"
+      description: "Укажите версию шлюза, платформу и способ развёртывания. Не публикуйте внутренние имена хостов."
+    validations:
+      required: false
+  - type: dropdown
+    id: source
+    attributes:
+      label: "Источник"
+      options:
+        - "Встроенный автономный каталог"
+        - "Онлайн-каталог из этого репозитория"
+        - "Собственный каталог"
+        - "Ручная загрузка"
+        - "Не применимо или неизвестно"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "Шаги воспроизведения или сценарий"
+      description: "Приведите минимальный пример с вымышленными данными. Для предложения опишите задачу и текущее решение."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Фактический и ожидаемый результаты"
+      description: "Если появилась ошибка, приложите её текст без личных данных. Для предложения опишите способ проверки."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Русский · Конфиденциальность"
+      options:
+        - label: "Я удалил из обращения и вложений все секреты, личные и непубличные данные."
+          required: true

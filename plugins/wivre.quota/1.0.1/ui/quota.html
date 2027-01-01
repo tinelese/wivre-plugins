@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wivre · Quota</title>
+  <style>
+    :root { color-scheme:light dark; color:var(--foreground,CanvasText); background:var(--background,Canvas); font: 15px/1.5 system-ui }
+    body {margin:0;padding:16px}
+    article {display:grid;gap:.3em;padding:.85em 0;border-bottom:1px solid var(--border,#8886)}
+    button {min-height:44px;padding:0 16px;border:1px solid var(--border,#8886);border-radius:20px;cursor:pointer;background:transparent;color:inherit}
+    span {font-size:.9em;overflow-wrap:anywhere}
+    small {opacity:.8}
+    #status:empty {display:none}
+    strong {overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <main id="rows" aria-live="polite"></main>
+  <p id="status" role="status"></p>
+  <button type="button" id="more" hidden></button>
+  <script src="../_axonhub/bridge.js"></script>
+  <script src="./quota.js"></script>
+</body>
+</html>
