@@ -13,4 +13,4 @@
 - [ ] I removed private keys, credentials, user data and temporary packages.
 - [ ] I kept existing releases intact and documented any changes in permissions, storage or compatibility.
 
-[Contributing guide](https://github.com/tinelese/wivre-plugins/blob/main/CONTRIBUTING.md)
+[Contributing guide](https://github.com/tinelese/wivre-plugins/blob/main/.github/CONTRIBUTING.md)

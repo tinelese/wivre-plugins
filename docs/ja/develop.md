@@ -1,8 +1,8 @@
 # プロバイダーのプリセットを作る
 
-[English](develop.md) · [简体中文](develop.zh-CN.md) · **日本語** · [한국어](develop.ko-KR.md) · [Русский](develop.ru-RU.md) · [Español](develop.es-ES.md) · [Français](develop.fr-FR.md)
+[English](../en/develop.md) · [简体中文](../zh/develop.md) · **日本語** · [한국어](../ko/develop.md) · [Русский](../ru/develop.md) · [Español](../es/develop.md) · [Français](../fr/develop.md)
 
-[カタログ](../README.ja-JP.md) · [公開と更新](registry.ja-JP.md) · [コントリビューション](../CONTRIBUTING.ja-JP.md)
+[カタログ](README.md) · [公開と更新](registry.md) · [コントリビューション](contributing.md)
 
 プリセットを選ぶと、チャネル作成時にプロトコル、接続先、モデルが入力されます。ここで使うのは JSON ファイル 1 つだけです。JavaScript も認証情報も使わず、リクエストを送らずに動作を確認できます。
 
@@ -58,11 +58,11 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 1. 検証専用のゲートウェイに所有者としてログインし、**プラグイン → パッケージをアップロード** でファイルを選びます。権限を確認し、インストール済み一覧で有効にします。
 2. チャネルの追加画面で **My provider** を選び、`openai`、`https://example.invalid/v1`、`example-model` を確認します。認証情報の入力やリクエストの送信はせず、キャンセルします。
-3. プラグインを無効にして選択画面を開き直すと、プリセットが消えます。既存のチャネルは保存済みの設定を維持します。[カタログからの更新](registry.ja-JP.md)は手動インストールと競合しないよう別のゲートウェイで試します。
+3. プラグインを無効にして選択画面を開き直すと、プリセットが消えます。既存のチャネルは保存済みの設定を維持します。[カタログからの更新](registry.md)は手動インストールと競合しないよう別のゲートウェイで試します。
 
 ## 機能を追加する
 
-[利用枠の画面](../plugins/wivre.quota/2.0.0/)は `read_channels` を使います。[診断ログ](../plugins/wivre.diagnostics/2.0.0/)は保存件数を制限し、[フェイルオーバー通知](../plugins/wivre.alerts/2.0.0/)は重複イベントをまとめて Webhook に送ります。入口は `plugin.js`、共通モジュールは `lib/`、画面のリソースは `ui/` に置き、必要な権限と接続先だけを申請します。
+[利用枠の画面](../../plugins/wivre.quota/2.0.0/)は `read_channels` を使います。[診断ログ](../../plugins/wivre.diagnostics/2.0.0/)は保存件数を制限し、[フェイルオーバー通知](../../plugins/wivre.alerts/2.0.0/)は重複イベントをまとめて Webhook に送ります。入口は `plugin.js`、共通モジュールは `lib/`、画面のリソースは `ui/` に置き、必要な権限と接続先だけを申請します。
 
 上限は 200 ファイルで、パッケージ全体と各ファイルはそれぞれ 5 MiB、展開後の合計は 20 MiB、ルートの `plugin.js` は 1 MiB です。
 

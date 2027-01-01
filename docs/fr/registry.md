@@ -1,14 +1,14 @@
 # Publier un catalogue signé
 
-[English](registry.md) · [简体中文](registry.zh-CN.md) · [日本語](registry.ja-JP.md) · [한국어](registry.ko-KR.md) · [Русский](registry.ru-RU.md) · [Español](registry.es-ES.md) · **Français**
+[English](../en/registry.md) · [简体中文](../zh/registry.md) · [日本語](../ja/registry.md) · [한국어](../ko/registry.md) · [Русский](../ru/registry.md) · [Español](../es/registry.md) · **Français**
 
-[Catalogue](../README.fr-FR.md) · [Créer l’exemple](develop.fr-FR.md) · [Processus de revue](../CONTRIBUTING.fr-FR.md)
+[Catalogue](README.md) · [Créer l’exemple](develop.md) · [Processus de revue](contributing.md)
 
-Wivre récupère par HTTPS un index statique, sa signature détachée et le paquet choisi. Vous pouvez les héberger sur votre domaine. Ce dépôt utilise le dossier [packages/](../packages/) pour la diffusion. L’exercice utilise un site de test distinct et vos propres clés.
+Wivre récupère par HTTPS un index statique, sa signature détachée et le paquet choisi. Vous pouvez les héberger sur votre domaine. Ce dépôt utilise le dossier [packages/](../../packages/) pour la diffusion. L’exercice utilise un site de test distinct et vos propres clés.
 
 ## 1. Signer la première version
 
-Terminez d’abord [l’exercice du fournisseur](develop.fr-FR.md). Remplacez `https://plugins.example.org/catalog` par l’adresse HTTPS définitive. Stockez les clés hors de l’arborescence du code et de la racine du site web. Générez-les une seule fois. Limitez l’accès à `registry.key` et conservez une sauvegarde protégée pour les renouvellements.
+Terminez d’abord [l’exercice du fournisseur](develop.md). Remplacez `https://plugins.example.org/catalog` par l’adresse HTTPS définitive. Stockez les clés hors de l’arborescence du code et de la racine du site web. Générez-les une seule fois. Limitez l’accès à `registry.key` et conservez une sauvegarde protégée pour les renouvellements.
 
 ```sh
 wivre-plugin keygen ../catalog-keys
@@ -52,7 +52,7 @@ docker compose up -d --wait wivre
 
 ## 3. Tester le retour à la version précédente
 
-1. Sur une autre passerelle où vous n’avez jamais importé cet identifiant manuellement, installez et activez la version `1.0.0` depuis le catalogue. Commencez à ajouter un canal, choisissez **My provider**, vérifiez qu’un seul modèle apparaît et annulez. [Sauvegardez la passerelle](https://github.com/tinelese/wivre/blob/main/RECOVERY.md), y compris la base et les données des extensions.
+1. Sur une autre passerelle où vous n’avez jamais importé cet identifiant manuellement, installez et activez la version `1.0.0` depuis le catalogue. Commencez à ajouter un canal, choisissez **My provider**, vérifiez qu’un seul modèle apparaît et annulez. [Sauvegardez la passerelle](https://github.com/tinelese/wivre/blob/main/docs/operations/RECOVERY.md), y compris la base et les données des extensions.
 2. Dans `sample/manifest.json`, passez la version à `1.1.0` et ajoutez `example-model-2` à `models`. Conservez l’identifiant, le premier modèle et le paquet initial. Signez l’index contenant les deux versions avec la clé d’origine.
 
 ```sh

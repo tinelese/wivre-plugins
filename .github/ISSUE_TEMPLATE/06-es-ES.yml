@@ -3,7 +3,7 @@ description: "Informa de un problema, sugiere un complemento o mejora la documen
 body:
   - type: markdown
     attributes:
-      value: "Este formulario es público. Elimina credenciales, cuerpos de solicitudes, datos de usuarios y URL privadas. Para cuestiones de seguridad, consulta las [instrucciones de comunicación privada](https://github.com/tinelese/wivre/blob/main/SECURITY.md)."
+      value: "Este formulario es público. Elimina credenciales, cuerpos de solicitudes, datos de usuarios y URL privadas. Para cuestiones de seguridad, consulta las [instrucciones de comunicación privada](https://github.com/tinelese/wivre/blob/main/.github/SECURITY.md)."
   - type: dropdown
     id: topic
     attributes:

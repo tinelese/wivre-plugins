@@ -3,7 +3,7 @@ description: "Signaler un problème, proposer une extension ou améliorer la doc
 body:
   - type: markdown
     attributes:
-      value: "Ce formulaire est public. Retirez les identifiants, le contenu des requêtes, les données des utilisateurs et les URL privées. Pour une question de sécurité, suivez la [procédure de signalement privé](https://github.com/tinelese/wivre/blob/main/SECURITY.md)."
+      value: "Ce formulaire est public. Retirez les identifiants, le contenu des requêtes, les données des utilisateurs et les URL privées. Pour une question de sécurité, suivez la [procédure de signalement privé](https://github.com/tinelese/wivre/blob/main/.github/SECURITY.md)."
   - type: dropdown
     id: topic
     attributes:

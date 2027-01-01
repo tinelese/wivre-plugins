@@ -3,7 +3,7 @@ description: "Сообщите об ошибке, предложите плаг�
 body:
   - type: markdown
     attributes:
-      value: "Обращение будет опубликовано. Удалите учётные данные, тела запросов, сведения о пользователях и внутренние URL. О проблемах безопасности сообщайте [по закрытому каналу](https://github.com/tinelese/wivre/blob/main/SECURITY.md)."
+      value: "Обращение будет опубликовано. Удалите учётные данные, тела запросов, сведения о пользователях и внутренние URL. О проблемах безопасности сообщайте [по закрытому каналу](https://github.com/tinelese/wivre/blob/main/.github/SECURITY.md)."
   - type: dropdown
     id: topic
     attributes:

@@ -3,7 +3,7 @@ description: "문제를 신고하거나 새 플러그인과 문서 개선을 제
 body:
   - type: markdown
     attributes:
-      value: "이 양식은 공개됩니다. 인증 정보, 요청 본문, 사용자 데이터 및 내부 URL을 삭제하세요. 보안 문제는 [비공개 신고 안내](https://github.com/tinelese/wivre/blob/main/SECURITY.md)를 따르세요."
+      value: "이 양식은 공개됩니다. 인증 정보, 요청 본문, 사용자 데이터 및 내부 URL을 삭제하세요. 보안 문제는 [비공개 신고 안내](https://github.com/tinelese/wivre/blob/main/.github/SECURITY.md)를 따르세요."
   - type: dropdown
     id: topic
     attributes:

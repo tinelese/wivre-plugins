@@ -1,10 +1,10 @@
 # Publish a signed catalog
 
-**English** · [简体中文](registry.zh-CN.md) · [日本語](registry.ja-JP.md) · [한국어](registry.ko-KR.md) · [Русский](registry.ru-RU.md) · [Español](registry.es-ES.md) · [Français](registry.fr-FR.md)
+**English** · [简体中文](../zh/registry.md) · [日本語](../ja/registry.md) · [한국어](../ko/registry.md) · [Русский](../ru/registry.md) · [Español](../es/registry.md) · [Français](../fr/registry.md)
 
-[Catalog](../README.md) · [Build the sample](develop.md) · [Review process](../CONTRIBUTING.md)
+[Catalog](../../README.md) · [Build the sample](develop.md) · [Review process](../../.github/CONTRIBUTING.md)
 
-Wivre fetches a static HTTPS index, its detached signature and the selected package. You can serve these from your own domain. For the public catalog in this repository the release directory is [packages/](../packages/). The instructions below use a separate test site and your own key.
+Wivre fetches a static HTTPS index, its detached signature and the selected package. You can serve these from your own domain. For the public catalog in this repository the release directory is [packages/](../../packages/). The instructions below use a separate test site and your own key.
 
 ## 1. Sign the first release
 
@@ -52,7 +52,7 @@ docker compose up -d --wait wivre
 
 ## 3. Rehearse a rollback
 
-1. On a separate gateway where this ID has never been uploaded manually, install and enable `1.0.0` from your catalog. Start a new channel and select **My provider**. Check for one model and cancel. [Back up the gateway](https://github.com/tinelese/wivre/blob/main/RECOVERY.md), including its database and plugin data.
+1. On a separate gateway where this ID has never been uploaded manually, install and enable `1.0.0` from your catalog. Start a new channel and select **My provider**. Check for one model and cancel. [Back up the gateway](https://github.com/tinelese/wivre/blob/main/docs/operations/RECOVERY.md), including its database and plugin data.
 2. In `sample/manifest.json` change the version to `1.1.0` and append `example-model-2` to `models`. Keep the ID, first model and first archive. Sign both versions with the original key.
 
 ```sh

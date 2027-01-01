@@ -3,7 +3,7 @@ description: "Report a problem, suggest a plugin or improve the documentation."
 body:
   - type: markdown
     attributes:
-      value: "This form is public. Remove credentials, request bodies, user data and private URLs. For a security concern, follow the [private reporting instructions](https://github.com/tinelese/wivre/blob/main/SECURITY.md)."
+      value: "This form is public. Remove credentials, request bodies, user data and private URLs. For a security concern, follow the [private reporting instructions](https://github.com/tinelese/wivre/blob/main/.github/SECURITY.md)."
   - type: dropdown
     id: topic
     attributes:

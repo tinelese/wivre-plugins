@@ -3,7 +3,7 @@ description: "反馈故障、建议新插件或改进文档。"
 body:
   - type: markdown
     attributes:
-      value: "此表单公开可见。请删去凭据、请求正文、用户数据和内部地址。安全问题请按[私密报告指引](https://github.com/tinelese/wivre/blob/main/SECURITY.md)提交。"
+      value: "此表单公开可见。请删去凭据、请求正文、用户数据和内部地址。安全问题请按[私密报告指引](https://github.com/tinelese/wivre/blob/main/.github/SECURITY.md)提交。"
   - type: dropdown
     id: topic
     attributes:

@@ -1,42 +1,37 @@
-# Wivre Plugin Market
+<h1 align="center"><img src="https://raw.githubusercontent.com/tinelese/wivre/main/frontend/public/wivre-mark.png" width="46" align="center" alt=""> Wivre Plugins</h1>
 
-**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md) · [Русский](README.ru-RU.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md)
+<p align="center">Four plugins for Wivre, with source code and a signed catalog.</p>
+<p align="center"><strong>English</strong> · <a href="docs/zh/README.md">简体中文</a> · <a href="docs/ja/README.md">日本語</a> · <a href="docs/ko/README.md">한국어</a> · <a href="docs/ru/README.md">Русский</a> · <a href="docs/es/README.md">Español</a> · <a href="docs/fr/README.md">Français</a></p>
+<p align="center"><a href="docs/en/develop.md">Build a plugin</a> &nbsp;·&nbsp; <a href="docs/en/registry.md">Publish a catalog</a> &nbsp;·&nbsp; <a href=".github/CONTRIBUTING.md">Contribute</a> &nbsp;·&nbsp; <a href="https://github.com/tinelese/wivre-plugins/issues/new?template=01-en.yml">Report an issue</a></p>
 
-[Build a plugin](docs/develop.md) · [Publish a catalog](docs/registry.md) · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/tinelese/wivre-plugins/issues/new?template=01-en.yml) · [Wivre](https://github.com/tinelese/wivre)
+---
 
-Browse the source behind each release, install a plugin in Wivre or use the examples to publish your own signed catalog. **For an offline install, start in Wivre.** The bundled catalog works without a GitHub connection. Its contents depend on your gateway release.
+In Wivre, open **Plugins → Plugin market**. Check the permissions, select **Install**, then configure and enable the plugin under **Installed**.
 
-> These packages require the Wivre SDK in the Beta 31 source tree. For Beta 30, use the catalog included with that release.
+> **Beta 30** users should install from the built-in market. The files below require the **Beta 31 source preview**.
 
-## Choose a plugin
+| Plugin | What it does | Package |
+| --- | --- | --- |
+| [DeepSeek](plugins/wivre.deepseek/2.1.0/) | Fills in the endpoint and model list. Add your own API key in Channels. | [2.1.0](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.1.0.wivplug) |
+| [Quota](plugins/wivre.quota/2.0.0/) | Reads the latest channel reports with `read_channels`. Missing balances stay unknown. | [2.0.0](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-2.0.0.wivplug) |
+| [Alerts](plugins/wivre.alerts/2.0.0/) | Sends failover notifications to your configured `webhook` target. | [2.0.0](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-2.0.0.wivplug) |
+| [Diagnostics](plugins/wivre.diagnostics/2.0.0/) | Keeps the last 20 request timings, token counts and masked key labels by default. | [2.0.0](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-2.0.0.wivplug) |
 
-| Plugin | What it does and what it can access | Source | Package |
-| --- | --- | --- | --- |
-| DeepSeek | Prefills the endpoint and models. Add your own API key in Channels. | [wivre.deepseek 2.1.0](plugins/wivre.deepseek/2.1.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.1.0.wivplug) |
-| Quota overview | Uses `read_channels` to display reported availability and reset times. A missing report stays unknown. | [wivre.quota 2.0.0](plugins/wivre.quota/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-2.0.0.wivplug) |
-| Failover alerts | Uses `webhook` to send a channel ID to a configured target. Leave `target` empty to silence notifications. | [wivre.alerts 2.0.0](plugins/wivre.alerts/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-2.0.0.wivplug) |
-| Request diagnostics | Stores timing, token counts and masked credential labels in plugin storage. The retention target is 20 records by default, adjustable from 1 to 50. | [wivre.diagnostics 2.0.0](plugins/wivre.diagnostics/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-2.0.0.wivplug) |
+<details>
+<summary><strong>Verify the signed catalog</strong></summary>
 
-Select a version in **Plugins → Plugin market**. Check the publisher, digest and requested permissions, then choose **Install**. Review configuration and enable it under **Installed**. For the DeepSeek preset, start a new channel, choose **DeepSeek** and confirm the model IDs with your provider before saving.
+Check the publisher before installing. Use the same source for future updates. If a key or URL changes unexpectedly, keep the installation and confirm the change with the publisher.
 
-## Connect the online catalog
+[Index](packages/registry.json) · [Signature](packages/registry.json.sig) · [Public key](packages/registry.pub) · [Verification code](scripts/verify.py)
 
-Use a gateway that supports `.wivplug`. Before your first install, decide which source you want to use for updates. As owner, open **Manage sources → Add source** in the plugin market. Enter a unique ID such as `wivre-online` and a display name, then use the values below. Verify the public key through an independent trusted channel before choosing **Verify and save**.
+```text
+https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/registry.json
+Ed25519   eso5rn4JYggiG7O9cxfJvG/rLU8LIlpOjjMFEq5DaCc
+SHA-256   cabc95ed1df3b3d60fc384da8f814fa208024ef1b7649c88cff577408183f7ad
+```
 
-| Setting | Value |
-| --- | --- |
-| Index URL | `https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/registry.json` |
-| Ed25519 public key | `eso5rn4JYggiG7O9cxfJvG/rLU8LIlpOjjMFEq5DaCc` |
-| SHA-256 of the decoded key | `cabc95ed1df3b3d60fc384da8f814fa208024ef1b7649c88cff577408183f7ad` |
+</details>
 
-[Signed index](packages/registry.json) · [Signature](packages/registry.json.sig) · [Public key](packages/registry.pub) · [Verification code](scripts/verify.py)
+---
 
-Wivre checks the index signature and expiration, then the selected package’s SHA-256. For a [manual upload](docs/develop.md), first check the file against a trusted digest. A manual install and a catalog install have different origins. A change of source ID, URL or key can prevent an in-place update. Keep the existing installation and [back up the gateway](https://github.com/tinelese/wivre/blob/main/RECOVERY.md) before changing sources.
-
-## For authors and maintainers
-
-- [Build a preset](docs/develop.md) with one manifest and preview it without sending a request.
-- [Host a catalog](docs/registry.md) and rehearse an upgrade and rollback using your own test gateway.
-- [Submit source](CONTRIBUTING.md) under `plugins/<id>/<version>/`. The [release directory](packages/) contains the signed catalog and immutable packages.
-
-The examples include work from Wivre and AxonHub. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Follow the [private reporting instructions](https://github.com/tinelese/wivre/blob/main/SECURITY.md) for security concerns.
+[Wivre](https://github.com/tinelese/wivre) · [Security](https://github.com/tinelese/wivre/security/policy) · [LICENSE](LICENSE) · [NOTICE](NOTICE) · Acknowledgments [AxonHub](https://github.com/looplj/axonhub)

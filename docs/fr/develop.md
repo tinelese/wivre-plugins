@@ -1,8 +1,8 @@
 # Créer un préréglage de fournisseur
 
-[English](develop.md) · [简体中文](develop.zh-CN.md) · [日本語](develop.ja-JP.md) · [한국어](develop.ko-KR.md) · [Русский](develop.ru-RU.md) · [Español](develop.es-ES.md) · **Français**
+[English](../en/develop.md) · [简体中文](../zh/develop.md) · [日本語](../ja/develop.md) · [한국어](../ko/develop.md) · [Русский](../ru/develop.md) · [Español](../es/develop.md) · **Français**
 
-[Catalogue](../README.fr-FR.md) · [Publier une mise à jour](registry.fr-FR.md) · [Contribuer](../CONTRIBUTING.fr-FR.md)
+[Catalogue](README.md) · [Publier une mise à jour](registry.md) · [Contribuer](contributing.md)
 
 À la création d’un canal, le préréglage renseigne le protocole, l’adresse du service et la liste des modèles. Cet exemple tient dans un fichier JSON. Vous pouvez vérifier le résultat sans JavaScript, sans identifiants et sans envoyer de requête.
 
@@ -58,11 +58,11 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 1. Connectez-vous en tant que propriétaire à une passerelle de test. Ouvrez **Extensions → Importer un paquet**, choisissez le fichier et vérifiez les autorisations. Activez l’extension dans la liste des extensions installées.
 2. Commencez à ajouter un canal et choisissez **My provider**. Vérifiez la présence de `openai`, `https://example.invalid/v1` et `example-model`. Annulez avant de saisir des identifiants ou d’envoyer une requête.
-3. Désactivez l’extension et rouvrez le sélecteur. Le préréglage doit disparaître. Les canaux existants conservent leurs valeurs enregistrées. Utilisez une seconde passerelle pour [tester la mise à jour depuis le catalogue](registry.fr-FR.md) afin d’éviter un conflit avec l’installation manuelle.
+3. Désactivez l’extension et rouvrez le sélecteur. Le préréglage doit disparaître. Les canaux existants conservent leurs valeurs enregistrées. Utilisez une seconde passerelle pour [tester la mise à jour depuis le catalogue](registry.md) afin d’éviter un conflit avec l’installation manuelle.
 
 ## Enrichir l’exemple
 
-La [vue des quotas](../plugins/wivre.quota/2.0.0/) utilise `read_channels`. Le [journal de diagnostic](../plugins/wivre.diagnostics/2.0.0/) limite le nombre d’entrées. Les [alertes de basculement](../plugins/wivre.alerts/2.0.0/) regroupent les événements répétés avant d’appeler un webhook. Placez le point d’entrée dans `plugin.js`, les modules partagés dans `lib/` et les ressources de l’interface dans `ui/`. Demandez uniquement les autorisations et les destinations réseau utiles.
+La [vue des quotas](../../plugins/wivre.quota/2.0.0/) utilise `read_channels`. Le [journal de diagnostic](../../plugins/wivre.diagnostics/2.0.0/) limite le nombre d’entrées. Les [alertes de basculement](../../plugins/wivre.alerts/2.0.0/) regroupent les événements répétés avant d’appeler un webhook. Placez le point d’entrée dans `plugin.js`, les modules partagés dans `lib/` et les ressources de l’interface dans `ui/`. Demandez uniquement les autorisations et les destinations réseau utiles.
 
 La passerelle accepte jusqu’à 200 fichiers, 5 Mio par paquet et par fichier, 20 Mio après décompression et 1 Mio pour le fichier `plugin.js` à la racine.
 

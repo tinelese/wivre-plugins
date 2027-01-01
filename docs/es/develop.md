@@ -1,8 +1,8 @@
 # Crear un ajuste predefinido de proveedor
 
-[English](develop.md) · [简体中文](develop.zh-CN.md) · [日本語](develop.ja-JP.md) · [한국어](develop.ko-KR.md) · [Русский](develop.ru-RU.md) · **Español** · [Français](develop.fr-FR.md)
+[English](../en/develop.md) · [简体中文](../zh/develop.md) · [日本語](../ja/develop.md) · [한국어](../ko/develop.md) · [Русский](../ru/develop.md) · **Español** · [Français](../fr/develop.md)
 
-[Catálogo](../README.es-ES.md) · [Publicar una actualización](registry.es-ES.md) · [Cómo contribuir](../CONTRIBUTING.es-ES.md)
+[Catálogo](README.md) · [Publicar una actualización](registry.md) · [Cómo contribuir](contributing.md)
 
 Al crear un canal, un ajuste predefinido rellena el protocolo, la dirección del servicio y la lista de modelos. Este ejemplo solo necesita un archivo JSON. Puedes comprobar el resultado sin JavaScript, credenciales ni solicitudes de red.
 
@@ -58,11 +58,11 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 1. Accede como propietario a una pasarela de prueba, abre **Complementos → Subir paquete**, selecciona el archivo y revisa los permisos. Actívalo en la lista de complementos instalados.
 2. Empieza a añadir un canal y selecciona **My provider**. Comprueba que aparecen `openai`, `https://example.invalid/v1` y `example-model`. Cancela antes de introducir credenciales o enviar solicitudes.
-3. Desactiva el complemento y vuelve a abrir el selector. El ajuste debe desaparecer. Los canales existentes conservan los valores guardados. Usa otra pasarela para [probar la actualización desde el catálogo](registry.es-ES.md) y evitar conflictos con la instalación manual.
+3. Desactiva el complemento y vuelve a abrir el selector. El ajuste debe desaparecer. Los canales existentes conservan los valores guardados. Usa otra pasarela para [probar la actualización desde el catálogo](registry.md) y evitar conflictos con la instalación manual.
 
 ## Amplía el ejemplo
 
-La [vista de cuotas](../plugins/wivre.quota/2.0.0/) usa `read_channels`. El [registro de diagnóstico](../plugins/wivre.diagnostics/2.0.0/) limita el historial. Las [alertas de conmutación por error](../plugins/wivre.alerts/2.0.0/) agrupan eventos repetidos antes de avisar por webhook. Sitúa el punto de entrada en `plugin.js`, los módulos compartidos en `lib/` y los recursos de la interfaz en `ui/`. Solicita solo los permisos y destinos de red imprescindibles.
+La [vista de cuotas](../../plugins/wivre.quota/2.0.0/) usa `read_channels`. El [registro de diagnóstico](../../plugins/wivre.diagnostics/2.0.0/) limita el historial. Las [alertas de conmutación por error](../../plugins/wivre.alerts/2.0.0/) agrupan eventos repetidos antes de avisar por webhook. Sitúa el punto de entrada en `plugin.js`, los módulos compartidos en `lib/` y los recursos de la interfaz en `ui/`. Solicita solo los permisos y destinos de red imprescindibles.
 
 La pasarela admite hasta 200 archivos, 5 MiB por paquete y por archivo, 20 MiB descomprimidos y 1 MiB para el `plugin.js` raíz.
 

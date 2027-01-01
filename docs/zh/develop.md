@@ -1,8 +1,8 @@
 # 开发一个供应商预设
 
-[English](develop.md) · **简体中文** · [日本語](develop.ja-JP.md) · [한국어](develop.ko-KR.md) · [Русский](develop.ru-RU.md) · [Español](develop.es-ES.md) · [Français](develop.fr-FR.md)
+[English](../en/develop.md) · **简体中文** · [日本語](../ja/develop.md) · [한국어](../ko/develop.md) · [Русский](../ru/develop.md) · [Español](../es/develop.md) · [Français](../fr/develop.md)
 
-[市场目录](../README.zh-CN.md) · [发布与升级](registry.zh-CN.md) · [参与贡献](../CONTRIBUTING.zh-CN.md)
+[市场目录](README.md) · [发布与升级](registry.md) · [参与贡献](contributing.md)
 
 用户新建渠道时，预设会填好协议、服务地址和模型。这个示例只用一个 JSON 文件，无需 JavaScript 或密钥。检查结果时也无需发送请求。
 
@@ -58,11 +58,11 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 1. 用一次性网关的所有者账号打开 **插件 → 上传插件包**，选择文件并核对权限，再到 **已安装** 启用插件。
 2. 新增渠道，选择 **My provider**。确认协议为 `openai`，地址为 `https://example.invalid/v1`，模型为 `example-model`。直接取消，避免填写凭据或发送请求。
-3. 停用插件后重新打开选择器，预设应消失。已有渠道保留已保存的值。请换一个网关做[市场升级练习](registry.zh-CN.md)，避免手动安装记录与市场来源冲突。
+3. 停用插件后重新打开选择器，预设应消失。已有渠道保留已保存的值。请换一个网关做[市场升级练习](registry.md)，避免手动安装记录与市场来源冲突。
 
 ## 继续开发
 
-[额度页](../plugins/wivre.quota/2.0.0/)用 `read_channels` 读取渠道信息，[诊断插件](../plugins/wivre.diagnostics/2.0.0/)限制历史记录条数，[故障转移提醒](../plugins/wivre.alerts/2.0.0/)合并重复事件后发送 Webhook。把入口放在 `plugin.js`，复用模块放在 `lib/`，页面资源放在 `ui/`。只申请实际需要的权限和联网目标。
+[额度页](../../plugins/wivre.quota/2.0.0/)用 `read_channels` 读取渠道信息，[诊断插件](../../plugins/wivre.diagnostics/2.0.0/)限制历史记录条数，[故障转移提醒](../../plugins/wivre.alerts/2.0.0/)合并重复事件后发送 Webhook。把入口放在 `plugin.js`，复用模块放在 `lib/`，页面资源放在 `ui/`。只申请实际需要的权限和联网目标。
 
 网关最多接受 200 个文件。包和单文件各不超过 5 MiB，解压总量不超过 20 MiB，根目录 `plugin.js` 不超过 1 MiB。
 

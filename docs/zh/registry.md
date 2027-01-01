@@ -1,14 +1,14 @@
 # 发布签名插件目录
 
-[English](registry.md) · **简体中文** · [日本語](registry.ja-JP.md) · [한국어](registry.ko-KR.md) · [Русский](registry.ru-RU.md) · [Español](registry.es-ES.md) · [Français](registry.fr-FR.md)
+[English](../en/registry.md) · **简体中文** · [日本語](../ja/registry.md) · [한국어](../ko/registry.md) · [Русский](../ru/registry.md) · [Español](../es/registry.md) · [Français](../fr/registry.md)
 
-[市场目录](../README.zh-CN.md) · [制作示例插件](develop.zh-CN.md) · [评审流程](../CONTRIBUTING.zh-CN.md)
+[市场目录](README.md) · [制作示例插件](develop.md) · [评审流程](contributing.md)
 
-Wivre 通过 HTTPS 读取静态索引、分离签名和选中的插件包。你可以用自己的域名提供这些文件。本仓库的发布目录为 [packages/](../packages/)。下面用独立的测试站点和你自己的密钥演练。
+Wivre 通过 HTTPS 读取静态索引、分离签名和选中的插件包。你可以用自己的域名提供这些文件。本仓库的发布目录为 [packages/](../../packages/)。下面用独立的测试站点和你自己的密钥演练。
 
 ## 1. 签发首版
 
-先完成[预设练习](develop.zh-CN.md)。将 `https://plugins.example.org/catalog` 换成实际分发文件的 HTTPS 目录。在源码树和网站根目录之外存放密钥。首次发布时生成一次，限制 `registry.key` 的读取权限，并为后续续签保留安全备份。
+先完成[预设练习](develop.md)。将 `https://plugins.example.org/catalog` 换成实际分发文件的 HTTPS 目录。在源码树和网站根目录之外存放密钥。首次发布时生成一次，限制 `registry.key` 的读取权限，并为后续续签保留安全备份。
 
 ```sh
 wivre-plugin keygen ../catalog-keys
@@ -52,7 +52,7 @@ docker compose up -d --wait wivre
 
 ## 3. 演练回退
 
-1. 在另一个从未手动上传过这个 ID 的网关，从市场安装并启用 `1.0.0`。新增渠道，选择 **My provider**，确认只有一个模型后取消。[备份网关](https://github.com/tinelese/wivre/blob/main/RECOVERY.md)，包含数据库和插件数据。
+1. 在另一个从未手动上传过这个 ID 的网关，从市场安装并启用 `1.0.0`。新增渠道，选择 **My provider**，确认只有一个模型后取消。[备份网关](https://github.com/tinelese/wivre/blob/main/docs/operations/RECOVERY.md)，包含数据库和插件数据。
 2. 将 `sample/manifest.json` 中的版本改为 `1.1.0`，在 `models` 末尾添加 `example-model-2`。保留原 ID、第一个模型和原始包。用原密钥同时签发两个版本。
 
 ```sh

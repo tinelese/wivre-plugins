@@ -3,7 +3,7 @@ description: "不具合の報告、プラグインの提案、ドキュメント
 body:
   - type: markdown
     attributes:
-      value: "このフォームは公開されます。認証情報、リクエスト本文、利用者データ、内部 URL は削除してください。セキュリティ上の問題は[非公開での報告手順](https://github.com/tinelese/wivre/blob/main/SECURITY.md)をご覧ください。"
+      value: "このフォームは公開されます。認証情報、リクエスト本文、利用者データ、内部 URL は削除してください。セキュリティ上の問題は[非公開での報告手順](https://github.com/tinelese/wivre/blob/main/.github/SECURITY.md)をご覧ください。"
   - type: dropdown
     id: topic
     attributes:

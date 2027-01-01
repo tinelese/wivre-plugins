@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Report a security concern privately
-    url: https://github.com/tinelese/wivre/blob/main/SECURITY.md
+    url: https://github.com/tinelese/wivre/blob/main/.github/SECURITY.md
     about: Use Wivre’s private reporting process. Keep sensitive details out of public issues.
   - name: Wivre gateway and clients
     url: https://github.com/tinelese/wivre/issues/new/choose

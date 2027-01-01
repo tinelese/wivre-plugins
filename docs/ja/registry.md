@@ -1,14 +1,14 @@
 # 署名付きカタログを公開する
 
-[English](registry.md) · [简体中文](registry.zh-CN.md) · **日本語** · [한국어](registry.ko-KR.md) · [Русский](registry.ru-RU.md) · [Español](registry.es-ES.md) · [Français](registry.fr-FR.md)
+[English](../en/registry.md) · [简体中文](../zh/registry.md) · **日本語** · [한국어](../ko/registry.md) · [Русский](../ru/registry.md) · [Español](../es/registry.md) · [Français](../fr/registry.md)
 
-[カタログ](../README.ja-JP.md) · [サンプルを作る](develop.ja-JP.md) · [レビューの流れ](../CONTRIBUTING.ja-JP.md)
+[カタログ](README.md) · [サンプルを作る](develop.md) · [レビューの流れ](contributing.md)
 
-Wivre は静的なインデックス、分離署名、選択したパッケージを HTTPS で取得します。独自ドメインでも配信できます。このリポジトリの公開用ディレクトリは [packages/](../packages/) です。以下では専用の検証サイトと自分の鍵を使います。
+Wivre は静的なインデックス、分離署名、選択したパッケージを HTTPS で取得します。独自ドメインでも配信できます。このリポジトリの公開用ディレクトリは [packages/](../../packages/) です。以下では専用の検証サイトと自分の鍵を使います。
 
 ## 1. 最初のリリースに署名する
 
-先に[プリセットの作成](develop.ja-JP.md)を済ませます。`https://plugins.example.org/catalog` を実際の配信先に置き換えます。鍵はソースツリーと Web 公開領域の外に置き、初回だけ生成します。`registry.key` の読み取り権限を制限し、再署名に備えて安全な場所にバックアップを保管します。
+先に[プリセットの作成](develop.md)を済ませます。`https://plugins.example.org/catalog` を実際の配信先に置き換えます。鍵はソースツリーと Web 公開領域の外に置き、初回だけ生成します。`registry.key` の読み取り権限を制限し、再署名に備えて安全な場所にバックアップを保管します。
 
 ```sh
 wivre-plugin keygen ../catalog-keys
@@ -52,7 +52,7 @@ docker compose up -d --wait wivre
 
 ## 3. ロールバックを試す
 
-1. この ID を手動でアップロードしたことがない別のゲートウェイで、カタログから `1.0.0` をインストールして有効にします。チャネル追加画面で **My provider** を選び、モデルが 1 件であることを確認してキャンセルします。データベースとプラグインデータを含めて[バックアップを取ります](https://github.com/tinelese/wivre/blob/main/RECOVERY.md)。
+1. この ID を手動でアップロードしたことがない別のゲートウェイで、カタログから `1.0.0` をインストールして有効にします。チャネル追加画面で **My provider** を選び、モデルが 1 件であることを確認してキャンセルします。データベースとプラグインデータを含めて[バックアップを取ります](https://github.com/tinelese/wivre/blob/main/docs/operations/RECOVERY.md)。
 2. `sample/manifest.json` のバージョンを `1.1.0` に変更し、`models` に `example-model-2` を追加します。ID、最初のモデル、元のパッケージを残し、同じ鍵を使って両方のバージョンを公開用に準備します。
 
 ```sh

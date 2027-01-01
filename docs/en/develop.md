@@ -1,8 +1,8 @@
 # Build a provider preset
 
-**English** · [简体中文](develop.zh-CN.md) · [日本語](develop.ja-JP.md) · [한국어](develop.ko-KR.md) · [Русский](develop.ru-RU.md) · [Español](develop.es-ES.md) · [Français](develop.fr-FR.md)
+**English** · [简体中文](../zh/develop.md) · [日本語](../ja/develop.md) · [한국어](../ko/develop.md) · [Русский](../ru/develop.md) · [Español](../es/develop.md) · [Français](../fr/develop.md)
 
-[Catalog](../README.md) · [Publish an update](registry.md) · [Contribute](../CONTRIBUTING.md)
+[Catalog](../../README.md) · [Publish an update](registry.md) · [Contribute](../../.github/CONTRIBUTING.md)
 
 A provider preset fills in the protocol, endpoint and models when someone creates a channel. This example uses one JSON file, no JavaScript and no credentials. You can check the result without making a request.
 
@@ -62,7 +62,7 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 ## Extend the example
 
-The [quota view](../plugins/wivre.quota/2.0.0/) uses `read_channels`. The [event log](../plugins/wivre.diagnostics/2.0.0/) keeps a bounded history. [Failover alerts](../plugins/wivre.alerts/2.0.0/) coalesce repeated events before sending a webhook. Put the entry point in `plugin.js`, shared modules in `lib/` and page assets in `ui/`. Request only the permissions and network destinations you use.
+The [quota view](../../plugins/wivre.quota/2.0.0/) uses `read_channels`. The [event log](../../plugins/wivre.diagnostics/2.0.0/) keeps a bounded history. [Failover alerts](../../plugins/wivre.alerts/2.0.0/) coalesce repeated events before sending a webhook. Put the entry point in `plugin.js`, shared modules in `lib/` and page assets in `ui/`. Request only the permissions and network destinations you use.
 
 The gateway accepts up to 200 files, 5 MiB per package and per file, 20 MiB unpacked and 1 MiB for the root `plugin.js`.
 

@@ -1,14 +1,14 @@
 # 서명된 카탈로그 배포하기
 
-[English](registry.md) · [简体中文](registry.zh-CN.md) · [日本語](registry.ja-JP.md) · **한국어** · [Русский](registry.ru-RU.md) · [Español](registry.es-ES.md) · [Français](registry.fr-FR.md)
+[English](../en/registry.md) · [简体中文](../zh/registry.md) · [日本語](../ja/registry.md) · **한국어** · [Русский](../ru/registry.md) · [Español](../es/registry.md) · [Français](../fr/registry.md)
 
-[카탈로그](../README.ko-KR.md) · [예제 만들기](develop.ko-KR.md) · [검토 절차](../CONTRIBUTING.ko-KR.md)
+[카탈로그](README.md) · [예제 만들기](develop.md) · [검토 절차](contributing.md)
 
-Wivre는 정적 색인, 별도 서명, 선택한 패키지를 HTTPS로 가져옵니다. 자체 도메인에서도 제공할 수 있습니다. 이 저장소의 배포 디렉터리는 [packages/](../packages/)입니다. 아래 실습에서는 별도의 테스트 사이트와 직접 만든 키를 사용합니다.
+Wivre는 정적 색인, 별도 서명, 선택한 패키지를 HTTPS로 가져옵니다. 자체 도메인에서도 제공할 수 있습니다. 이 저장소의 배포 디렉터리는 [packages/](../../packages/)입니다. 아래 실습에서는 별도의 테스트 사이트와 직접 만든 키를 사용합니다.
 
 ## 1. 첫 릴리스에 서명하기
 
-먼저 [공급자 프리셋 실습](develop.ko-KR.md)을 마치세요. `https://plugins.example.org/catalog`를 실제 배포할 HTTPS 디렉터리로 바꿉니다. 소스 트리와 웹 공개 디렉터리 밖에 키를 보관하고 처음 한 번만 생성하세요. `registry.key`의 읽기 권한을 제한하고 갱신에 필요한 백업을 안전하게 보관합니다.
+먼저 [공급자 프리셋 실습](develop.md)을 마치세요. `https://plugins.example.org/catalog`를 실제 배포할 HTTPS 디렉터리로 바꿉니다. 소스 트리와 웹 공개 디렉터리 밖에 키를 보관하고 처음 한 번만 생성하세요. `registry.key`의 읽기 권한을 제한하고 갱신에 필요한 백업을 안전하게 보관합니다.
 
 ```sh
 wivre-plugin keygen ../catalog-keys
@@ -52,7 +52,7 @@ docker compose up -d --wait wivre
 
 ## 3. 롤백 실습
 
-1. 이 ID를 수동으로 업로드한 적 없는 다른 게이트웨이에서 카탈로그를 통해 `1.0.0`을 설치하고 활성화합니다. 채널 추가 화면에서 **My provider**를 선택하고 모델이 하나인지 확인한 뒤 취소합니다. 데이터베이스와 플러그인 데이터를 포함해 [게이트웨이를 백업](https://github.com/tinelese/wivre/blob/main/RECOVERY.md)하세요.
+1. 이 ID를 수동으로 업로드한 적 없는 다른 게이트웨이에서 카탈로그를 통해 `1.0.0`을 설치하고 활성화합니다. 채널 추가 화면에서 **My provider**를 선택하고 모델이 하나인지 확인한 뒤 취소합니다. 데이터베이스와 플러그인 데이터를 포함해 [게이트웨이를 백업](https://github.com/tinelese/wivre/blob/main/docs/operations/RECOVERY.md)하세요.
 2. `sample/manifest.json`의 버전을 `1.1.0`으로 바꾸고 `models`에 `example-model-2`를 추가하세요. 기존 ID, 첫 모델, 원본 패키지는 유지하고 원래 키로 두 버전이 담긴 색인에 서명합니다.
 
 ```sh
