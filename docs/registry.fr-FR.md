@@ -69,4 +69,4 @@ wivre-plugin publish ./release-2 https://plugins.example.org/catalog \
 
 - **Signature refusée.** Vérifiez que l’index et la signature vont ensemble et que la clé publique correspond. Comparez les octets servis aux fichiers d’origine.
 - **Version absente.** Contrôlez l’horloge de la passerelle, la date d’expiration, la compatibilité, l’URL et l’empreinte du paquet.
-- **Conflit de sources.** Conservez l’installation. Comparez l’identifiant de la source, l’URL, la clé et la méthode d’installation initiale. L’[archive historique](../legacy/) conserve les références des anciens paquets. Les URL signées correspondent à l’ancienne arborescence.
+- **Conflit de sources.** Conservez l’installation. Comparez l’identifiant de la source, l’URL, la clé et la méthode d’installation initiale.

@@ -22,7 +22,7 @@ The generated `sample/manifest.json` should describe this preset. Keep the examp
   "id": "example.provider",
   "name": "My provider",
   "version": "1.0.0",
-  "axonhubVersion": "^1.0.0",
+  "wivreVersion": "^1.0.0",
   "pluginApiVersion": 1,
   "providers": [
     {
@@ -36,7 +36,7 @@ The generated `sample/manifest.json` should describe this preset. Keep the examp
 }
 ```
 
-Choose a unique lowercase dotted ID before distributing your own preset. Keep it stable across versions. `axonhubVersion` is the format’s compatibility field for the gateway’s base version. `pluginApiVersion` identifies the plugin API. For a real provider, copy the HTTPS endpoint and exact model IDs from its documentation. Choose `openai` or `anthropic` as appropriate. Users add credentials in Channels.
+Choose a unique lowercase dotted ID before distributing your own preset. Keep it stable across versions. `wivreVersion` is the format’s compatibility field for the gateway’s base version. `pluginApiVersion` identifies the plugin API. For a real provider, copy the HTTPS endpoint and exact model IDs from its documentation. Choose `openai` or `anthropic` as appropriate. Users add credentials in Channels.
 
 ## 2. Check and package
 
@@ -62,9 +62,9 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 ## Extend the example
 
-The [quota view](../plugins/wivre.quota/1.0.1/) uses `read_channels`. The [event log](../plugins/wivre.diagnostics/1.0.1/) keeps a bounded history. [Failover alerts](../plugins/wivre.alerts/1.0.1/) coalesce repeated events before sending a webhook. Put the entry point in `plugin.js`, shared modules in `lib/` and page assets in `ui/`. Request only the permissions and network destinations you use.
+The [quota view](../plugins/wivre.quota/2.0.0/) uses `read_channels`. The [event log](../plugins/wivre.diagnostics/2.0.0/) keeps a bounded history. [Failover alerts](../plugins/wivre.alerts/2.0.0/) coalesce repeated events before sending a webhook. Put the entry point in `plugin.js`, shared modules in `lib/` and page assets in `ui/`. Request only the permissions and network destinations you use.
 
-The gateway accepts up to 200 files, 5 MiB per package and per file, 20 MiB unpacked and 1 MiB for the root `plugin.js`. For a gateway requiring an older archive, use `wivre-plugin pack-legacy ./sample ./example.provider-1.0.0.axplugin` with a compatible CLI.
+The gateway accepts up to 200 files, 5 MiB per package and per file, 20 MiB unpacked and 1 MiB for the root `plugin.js`.
 
 ## Optional private transfer
 

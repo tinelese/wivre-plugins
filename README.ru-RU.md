@@ -6,14 +6,16 @@
 
 Здесь можно изучить исходный код каждого выпуска, выбрать плагин для Wivre или создать свой подписанный каталог по образцу. **Для автономной установки откройте Wivre.** Встроенный каталог работает без подключения к GitHub. Его содержимое зависит от версии шлюза.
 
+> Для этих пакетов нужен Wivre SDK из исходного кода Beta 31. В Beta 30 используйте встроенный каталог.
+
 ## Выберите плагин
 
 | Плагин | Функции и доступ | Исходный код | Пакет |
 | --- | --- | --- | --- |
-| DeepSeek | Заполняет адрес сервиса и модели. Ключ API пользователь добавляет в настройках канала. | [wivre.deepseek 1.1.1](plugins/wivre.deepseek/1.1.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-1.1.1.wivplug) |
-| Обзор квот | По разрешению `read_channels` показывает доступность и время сброса. Отсутствие данных отмечается отдельно. | [wivre.quota 1.0.1](plugins/wivre.quota/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-1.0.1.wivplug) |
-| Оповещения о переключении | По разрешению `webhook` отправляет идентификатор канала выбранному получателю. Оставьте `target` пустым, чтобы отключить уведомления. | [wivre.alerts 1.0.1](plugins/wivre.alerts/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-1.0.1.wivplug) |
-| Диагностика запросов | Хранит длительность, число токенов и маскированные идентификаторы ключей в хранилище плагина. Целевой размер журнала по умолчанию составляет 20 записей, диапазон от 1 до 50. | [wivre.diagnostics 1.0.1](plugins/wivre.diagnostics/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-1.0.1.wivplug) |
+| DeepSeek | Заполняет адрес сервиса и модели. Ключ API пользователь добавляет в настройках канала. | [wivre.deepseek 2.1.0](plugins/wivre.deepseek/2.1.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.1.0.wivplug) |
+| Обзор квот | По разрешению `read_channels` показывает доступность и время сброса. Отсутствие данных отмечается отдельно. | [wivre.quota 2.0.0](plugins/wivre.quota/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-2.0.0.wivplug) |
+| Оповещения о переключении | По разрешению `webhook` отправляет идентификатор канала выбранному получателю. Оставьте `target` пустым, чтобы отключить уведомления. | [wivre.alerts 2.0.0](plugins/wivre.alerts/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-2.0.0.wivplug) |
+| Диагностика запросов | Хранит длительность, число токенов и маскированные идентификаторы ключей в хранилище плагина. Целевой размер журнала по умолчанию составляет 20 записей, диапазон от 1 до 50. | [wivre.diagnostics 2.0.0](plugins/wivre.diagnostics/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-2.0.0.wivplug) |
 
 Откройте **Плагины → Каталог плагинов** и выберите версию. Проверьте издателя, контрольную сумму и запрашиваемые разрешения, затем нажмите **Установить**. На вкладке **Установленные** проверьте настройки и включите плагин. Для шаблона DeepSeek начните добавление канала, выберите **DeepSeek** и перед сохранением сверьте идентификаторы моделей с документацией провайдера.
 
@@ -36,6 +38,5 @@ Wivre проверяет подпись и срок действия индек�
 - [Создайте шаблон](docs/develop.ru-RU.md) с одним манифестом и проверьте его без отправки запроса.
 - [Разместите каталог](docs/registry.ru-RU.md) и проверьте обновление и откат на отдельном тестовом шлюзе.
 - [Предложите исходный код](CONTRIBUTING.ru-RU.md) в `plugins/<id>/<version>/`. В [папке выпусков](packages/) находятся подписанный каталог и неизменяемые пакеты.
-- В [архиве выпусков](legacy/) хранятся пять пакетов `.axplugin` и исходный подписанный индекс. Старые URL отражают прежнюю структуру. Архив предназначен для восстановления и проверки происхождения файлов.
 
 Примеры включают разработки Wivre и AxonHub. См. [LICENSE](LICENSE) и [NOTICE](NOTICE). О проблемах безопасности сообщайте [по закрытому каналу](https://github.com/tinelese/wivre/blob/main/SECURITY.md).

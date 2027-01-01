@@ -15,7 +15,7 @@
 1. Crea un directorio `plugins/<id>/<version>/`. Usa un ID estable en minúsculas con segmentos separados por puntos y una nueva versión semántica. Mantén intactas las versiones publicadas. Incluye `manifest.json` y, si hacen falta, `plugin.js`, los módulos que importa y los recursos de `ui/`. Puedes añadir notas en un `README.md` en la raíz de la versión.
 2. Identifica al autor, el origen, la revisión, la licencia y los cambios. Documenta la compatibilidad, los permisos, los destinos de red, la conservación de datos y cómo desactivar la función. Conserva las atribuciones obligatorias. Consulta [LICENSE](LICENSE) y [NOTICE](NOTICE).
 3. Explica cómo instalarlo en una pasarela aislada, probar el funcionamiento normal, denegar permisos, comprobar el tratamiento de errores y volver a la versión anterior. Prueba las actualizaciones desde la misma fuente. Señala migraciones irreversibles y efectos externos. Adjunta pruebas sin datos privados si resultan útiles.
-4. Abre una solicitud de cambios con el código y la documentación. Deja intactos `packages/` y `legacy/`. Excluye claves, configuraciones privadas, cachés de dependencias, copias de seguridad y archivos temporales.
+4. Abre una solicitud de cambios con el código y la documentación. Deja intactos `packages/`. Excluye claves, configuraciones privadas, cachés de dependencias, copias de seguridad y archivos temporales.
 
 ## Cómo se publica
 

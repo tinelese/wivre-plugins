@@ -22,7 +22,7 @@ Compara el archivo `sample/manifest.json` generado con este ejemplo. Durante el 
   "id": "example.provider",
   "name": "My provider",
   "version": "1.0.0",
-  "axonhubVersion": "^1.0.0",
+  "wivreVersion": "^1.0.0",
   "pluginApiVersion": 1,
   "providers": [
     {
@@ -36,7 +36,7 @@ Compara el archivo `sample/manifest.json` generado con este ejemplo. Durante el 
 }
 ```
 
-Antes de distribuir el ajuste, elige un ID único en minúsculas con segmentos separados por puntos. Mantenlo entre versiones. `axonhubVersion` indica el intervalo de versiones base compatibles de la pasarela y `pluginApiVersion` indica la versión de la API del complemento. Para un proveedor real, copia de su documentación la dirección HTTPS y los ID exactos de los modelos. Elige el protocolo `openai` o `anthropic`. Cada usuario introduce sus credenciales en Canales.
+Antes de distribuir el ajuste, elige un ID único en minúsculas con segmentos separados por puntos. Mantenlo entre versiones. `wivreVersion` indica el intervalo de versiones base compatibles de la pasarela y `pluginApiVersion` indica la versión de la API del complemento. Para un proveedor real, copia de su documentación la dirección HTTPS y los ID exactos de los modelos. Elige el protocolo `openai` o `anthropic`. Cada usuario introduce sus credenciales en Canales.
 
 ## 2. Comprueba y empaqueta
 
@@ -62,9 +62,9 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 ## Amplía el ejemplo
 
-La [vista de cuotas](../plugins/wivre.quota/1.0.1/) usa `read_channels`. El [registro de diagnóstico](../plugins/wivre.diagnostics/1.0.1/) limita el historial. Las [alertas de conmutación por error](../plugins/wivre.alerts/1.0.1/) agrupan eventos repetidos antes de avisar por webhook. Sitúa el punto de entrada en `plugin.js`, los módulos compartidos en `lib/` y los recursos de la interfaz en `ui/`. Solicita solo los permisos y destinos de red imprescindibles.
+La [vista de cuotas](../plugins/wivre.quota/2.0.0/) usa `read_channels`. El [registro de diagnóstico](../plugins/wivre.diagnostics/2.0.0/) limita el historial. Las [alertas de conmutación por error](../plugins/wivre.alerts/2.0.0/) agrupan eventos repetidos antes de avisar por webhook. Sitúa el punto de entrada en `plugin.js`, los módulos compartidos en `lib/` y los recursos de la interfaz en `ui/`. Solicita solo los permisos y destinos de red imprescindibles.
 
-La pasarela admite hasta 200 archivos, 5 MiB por paquete y por archivo, 20 MiB descomprimidos y 1 MiB para el `plugin.js` raíz. Si tu pasarela requiere el formato antiguo, ejecuta `wivre-plugin pack-legacy ./sample ./example.provider-1.0.0.axplugin` con una CLI compatible.
+La pasarela admite hasta 200 archivos, 5 MiB por paquete y por archivo, 20 MiB descomprimidos y 1 MiB para el `plugin.js` raíz.
 
 ## Envío privado opcional
 

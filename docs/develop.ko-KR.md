@@ -22,7 +22,7 @@ wivre-plugin init ./sample example.provider
   "id": "example.provider",
   "name": "My provider",
   "version": "1.0.0",
-  "axonhubVersion": "^1.0.0",
+  "wivreVersion": "^1.0.0",
   "pluginApiVersion": 1,
   "providers": [
     {
@@ -36,7 +36,7 @@ wivre-plugin init ./sample example.provider
 }
 ```
 
-배포하기 전에 소문자로 된 단어를 점으로 구분해 고유한 ID를 정하고 이후 버전에서도 유지하세요. `axonhubVersion`은 게이트웨이 기본 버전의 호환 범위이고 `pluginApiVersion`은 플러그인 API 버전입니다. 실제 서비스에 연결할 때는 공급자 문서의 HTTPS 주소와 모델 ID를 정확히 입력하고 `openai` 또는 `anthropic` 프로토콜을 선택하세요. 인증 정보는 사용자가 채널에서 입력합니다.
+배포하기 전에 소문자로 된 단어를 점으로 구분해 고유한 ID를 정하고 이후 버전에서도 유지하세요. `wivreVersion`은 게이트웨이 기본 버전의 호환 범위이고 `pluginApiVersion`은 플러그인 API 버전입니다. 실제 서비스에 연결할 때는 공급자 문서의 HTTPS 주소와 모델 ID를 정확히 입력하고 `openai` 또는 `anthropic` 프로토콜을 선택하세요. 인증 정보는 사용자가 채널에서 입력합니다.
 
 ## 2. 검사 및 패키징
 
@@ -62,9 +62,9 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 ## 기능 추가
 
-[할당량 화면](../plugins/wivre.quota/1.0.1/)은 `read_channels` 권한을 사용합니다. [진단 로그](../plugins/wivre.diagnostics/1.0.1/)는 보관 건수를 제한하고 [장애 조치 알림](../plugins/wivre.alerts/1.0.1/)은 중복 이벤트를 모아 웹훅으로 보냅니다. 진입점은 `plugin.js`, 공통 모듈은 `lib/`, 화면 리소스는 `ui/`에 둡니다. 필요한 권한과 네트워크 대상만 요청하세요.
+[할당량 화면](../plugins/wivre.quota/2.0.0/)은 `read_channels` 권한을 사용합니다. [진단 로그](../plugins/wivre.diagnostics/2.0.0/)는 보관 건수를 제한하고 [장애 조치 알림](../plugins/wivre.alerts/2.0.0/)은 중복 이벤트를 모아 웹훅으로 보냅니다. 진입점은 `plugin.js`, 공통 모듈은 `lib/`, 화면 리소스는 `ui/`에 둡니다. 필요한 권한과 네트워크 대상만 요청하세요.
 
-파일 수는 최대 200개입니다. 패키지와 개별 파일은 각각 5 MiB, 압축 해제 후 합계는 20 MiB, 루트의 `plugin.js`는 1 MiB까지 허용됩니다. 구형 게이트웨이가 이전 형식을 요구하면 호환 CLI에서 `wivre-plugin pack-legacy ./sample ./example.provider-1.0.0.axplugin`을 실행하세요.
+파일 수는 최대 200개입니다. 패키지와 개별 파일은 각각 5 MiB, 압축 해제 후 합계는 20 MiB, 루트의 `plugin.js`는 1 MiB까지 허용됩니다.
 
 ## 필요할 때 비공개로 전송하기
 

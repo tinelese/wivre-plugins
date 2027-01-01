@@ -6,14 +6,16 @@
 
 这里可以查阅每个版本的源码，选择插件安装到 Wivre，也可以用示例搭建自己的签名市场。**离线安装请直接打开 Wivre。** 随应用提供的目录无需连接 GitHub，收录的版本取决于所用网关版本。
 
+> 这些包需要 Beta 31 源码中的 Wivre SDK。使用 Beta 30 时，请从该版本自带的市场安装。
+
 ## 选择插件
 
 | 插件 | 用途和访问范围 | 源码 | 安装包 |
 | --- | --- | --- | --- |
-| DeepSeek | 预填服务地址和模型。用户在渠道中自行添加密钥。 | [wivre.deepseek 1.1.1](plugins/wivre.deepseek/1.1.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-1.1.1.wivplug) |
-| 额度概览 | 用 `read_channels` 展示已上报的可用状态和重置时间。未上报时保持未知。 | [wivre.quota 1.0.1](plugins/wivre.quota/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-1.0.1.wivplug) |
-| 故障转移提醒 | 用 `webhook` 把渠道 ID 发给指定目标。留空 `target` 可停止通知。 | [wivre.alerts 1.0.1](plugins/wivre.alerts/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-1.0.1.wivplug) |
-| 请求诊断 | 在插件存储中记录耗时、用量和脱敏凭证标识。默认保留目标为 20 条，可设为 1–50 条。 | [wivre.diagnostics 1.0.1](plugins/wivre.diagnostics/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-1.0.1.wivplug) |
+| DeepSeek | 预填服务地址和模型。用户在渠道中自行添加密钥。 | [wivre.deepseek 2.1.0](plugins/wivre.deepseek/2.1.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.1.0.wivplug) |
+| 额度概览 | 用 `read_channels` 展示已上报的可用状态和重置时间。未上报时保持未知。 | [wivre.quota 2.0.0](plugins/wivre.quota/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-2.0.0.wivplug) |
+| 故障转移提醒 | 用 `webhook` 把渠道 ID 发给指定目标。留空 `target` 可停止通知。 | [wivre.alerts 2.0.0](plugins/wivre.alerts/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-2.0.0.wivplug) |
+| 请求诊断 | 在插件存储中记录耗时、用量和脱敏凭证标识。默认保留目标为 20 条，可设为 1–50 条。 | [wivre.diagnostics 2.0.0](plugins/wivre.diagnostics/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-2.0.0.wivplug) |
 
 进入 **插件 → 插件市场**，选择版本，核对发布者、摘要和所需权限，点击 **安装**。在 **已安装** 中检查配置并启用。试用 DeepSeek 预设时，新增渠道并选择 **DeepSeek**，保存前按供应商文档核对模型 ID。
 
@@ -36,6 +38,5 @@ Wivre 先检查索引签名和有效期，再核对选中包的 SHA-256。[手�
 - [制作供应商预设](docs/develop.zh-CN.md)只需一份清单，无需发送请求即可预览效果。
 - [自建市场](docs/registry.zh-CN.md)，用独立测试网关演练升级与回退。
 - 按 `plugins/<id>/<version>/` [提交源码](CONTRIBUTING.zh-CN.md)。[发布目录](packages/)存放签名索引和不可变版本包。
-- [历史归档](legacy/)保留五个 `.axplugin` 包及原签名索引。旧地址对应原目录结构，供追溯与恢复使用。
 
 示例包含 Wivre 与 AxonHub 的工作。详见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。安全问题请按[私密报告指引](https://github.com/tinelese/wivre/blob/main/SECURITY.md)提交。

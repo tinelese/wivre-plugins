@@ -1,6 +1,6 @@
 {
-  "expires": "2027-04-01T10:56:18Z",
-  "generatedAt": "2027-01-01T10:56:18Z",
+  "expires": "2027-04-01T14:59:27Z",
+  "generatedAt": "2027-01-01T14:59:27Z",
   "plugins": [
     {
       "id": "wivre.alerts",
@@ -8,10 +8,10 @@
       "description": "Notify a configured webhook target on channel failover. Never changes channel state.",
       "versions": [
         {
-          "axonhubVersion": "^1.0.0",
-          "sha256": "fd8192f524c0d283882f6bee86ae59f42e99842ac87e1b3c61a49b9bc6662c01",
-          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-1.0.1.wivplug",
-          "version": "1.0.1"
+          "sha256": "7e36abfe16b62ac8ac694192cc1e0fb0d4df856397dc74f5daa8c0dc7ee9d9da",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-2.0.0.wivplug",
+          "version": "2.0.0",
+          "wivreVersion": "^1.0.0"
         }
       ]
     },
@@ -21,10 +21,16 @@
       "description": "OpenAI-compatible channel preset. Add your own API key in Channels. Verify model IDs with your provider.",
       "versions": [
         {
-          "axonhubVersion": "^1.0.0",
-          "sha256": "431b67793f61292eb393bf1bba1b82a7e733f3645fc88b7000cbac79de759ac6",
-          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-1.1.1.wivplug",
-          "version": "1.1.1"
+          "sha256": "139d240799d83517bda090852b899541763308a30254fb2b1f3542353cb868cc",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.0.0.wivplug",
+          "version": "2.0.0",
+          "wivreVersion": "^1.0.0"
+        },
+        {
+          "sha256": "2488433c113e543c2f6381384169a7b6e3f2bd8245fff436d80a1803ce6556e8",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.1.0.wivplug",
+          "version": "2.1.0",
+          "wivreVersion": "^1.0.0"
         }
       ]
     },
@@ -34,10 +40,10 @@
       "description": "Recent request outcomes and token counts. No prompt or response bodies.",
       "versions": [
         {
-          "axonhubVersion": "^1.0.0",
-          "sha256": "173f65c79bdc7b1ab73d477bef13829d0eb694a48fae3dcd05c858d0287f07b2",
-          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-1.0.1.wivplug",
-          "version": "1.0.1"
+          "sha256": "fc81104a44fcd8af6ab779ded51aeb48485b269a773fdd0ab4ed1f11c3f8563c",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-2.0.0.wivplug",
+          "version": "2.0.0",
+          "wivreVersion": "^1.0.0"
         }
       ]
     },
@@ -47,10 +53,10 @@
       "description": "View reported provider availability and reset times without retrieving API keys.",
       "versions": [
         {
-          "axonhubVersion": "^1.0.0",
-          "sha256": "5d3e8163e3d6b5110c61e36488fbfd28a8c9c46a7bdfd5d718095cb4a95f77e7",
-          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-1.0.1.wivplug",
-          "version": "1.0.1"
+          "sha256": "018b60a4b64966d66ebb76f73d0ffcf881a9ac71e1eef14978c7c58c437312a0",
+          "url": "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-2.0.0.wivplug",
+          "version": "2.0.0",
+          "wivreVersion": "^1.0.0"
         }
       ]
     }

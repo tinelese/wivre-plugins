@@ -69,4 +69,4 @@ wivre-plugin publish ./release-2 https://plugins.example.org/catalog \
 
 - **Firma rechazada.** Asegúrate de que el índice y la firma correspondan al mismo lanzamiento y la clave pública sea correcta. Compara los bytes servidos con los archivos originales.
 - **Falta una versión.** Revisa el reloj de la pasarela, la caducidad, la compatibilidad, la URL y la suma del paquete.
-- **Conflicto de fuentes.** Conserva la instalación y compara el ID de la fuente, la URL, la clave y el método de instalación inicial. La [copia histórica](../legacy/) conserva los datos de los paquetes antiguos. Sus URL firmadas apuntan a la estructura anterior.
+- **Conflicto de fuentes.** Conserva la instalación y compara el ID de la fuente, la URL, la clave y el método de instalación inicial.

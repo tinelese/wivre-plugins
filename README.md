@@ -6,14 +6,16 @@
 
 Browse the source behind each release, install a plugin in Wivre or use the examples to publish your own signed catalog. **For an offline install, start in Wivre.** The bundled catalog works without a GitHub connection. Its contents depend on your gateway release.
 
+> These packages require the Wivre SDK in the Beta 31 source tree. For Beta 30, use the catalog included with that release.
+
 ## Choose a plugin
 
 | Plugin | What it does and what it can access | Source | Package |
 | --- | --- | --- | --- |
-| DeepSeek | Prefills the endpoint and models. Add your own API key in Channels. | [wivre.deepseek 1.1.1](plugins/wivre.deepseek/1.1.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-1.1.1.wivplug) |
-| Quota overview | Uses `read_channels` to display reported availability and reset times. A missing report stays unknown. | [wivre.quota 1.0.1](plugins/wivre.quota/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-1.0.1.wivplug) |
-| Failover alerts | Uses `webhook` to send a channel ID to a configured target. Leave `target` empty to silence notifications. | [wivre.alerts 1.0.1](plugins/wivre.alerts/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-1.0.1.wivplug) |
-| Request diagnostics | Stores timing, token counts and masked credential labels in plugin storage. The retention target is 20 records by default, adjustable from 1 to 50. | [wivre.diagnostics 1.0.1](plugins/wivre.diagnostics/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-1.0.1.wivplug) |
+| DeepSeek | Prefills the endpoint and models. Add your own API key in Channels. | [wivre.deepseek 2.1.0](plugins/wivre.deepseek/2.1.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.1.0.wivplug) |
+| Quota overview | Uses `read_channels` to display reported availability and reset times. A missing report stays unknown. | [wivre.quota 2.0.0](plugins/wivre.quota/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-2.0.0.wivplug) |
+| Failover alerts | Uses `webhook` to send a channel ID to a configured target. Leave `target` empty to silence notifications. | [wivre.alerts 2.0.0](plugins/wivre.alerts/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-2.0.0.wivplug) |
+| Request diagnostics | Stores timing, token counts and masked credential labels in plugin storage. The retention target is 20 records by default, adjustable from 1 to 50. | [wivre.diagnostics 2.0.0](plugins/wivre.diagnostics/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-2.0.0.wivplug) |
 
 Select a version in **Plugins → Plugin market**. Check the publisher, digest and requested permissions, then choose **Install**. Review configuration and enable it under **Installed**. For the DeepSeek preset, start a new channel, choose **DeepSeek** and confirm the model IDs with your provider before saving.
 
@@ -36,6 +38,5 @@ Wivre checks the index signature and expiration, then the selected package’s S
 - [Build a preset](docs/develop.md) with one manifest and preview it without sending a request.
 - [Host a catalog](docs/registry.md) and rehearse an upgrade and rollback using your own test gateway.
 - [Submit source](CONTRIBUTING.md) under `plugins/<id>/<version>/`. The [release directory](packages/) contains the signed catalog and immutable packages.
-- [Historical releases](legacy/) preserve five `.axplugin` archives and the original signed index. The old URLs refer to the former layout. Use the archive for provenance and recovery.
 
 The examples include work from Wivre and AxonHub. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Follow the [private reporting instructions](https://github.com/tinelese/wivre/blob/main/SECURITY.md) for security concerns.

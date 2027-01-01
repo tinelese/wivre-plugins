@@ -22,7 +22,7 @@ wivre-plugin init ./sample example.provider
   "id": "example.provider",
   "name": "My provider",
   "version": "1.0.0",
-  "axonhubVersion": "^1.0.0",
+  "wivreVersion": "^1.0.0",
   "pluginApiVersion": 1,
   "providers": [
     {
@@ -36,7 +36,7 @@ wivre-plugin init ./sample example.provider
 }
 ```
 
-配布する際は、小文字の名前をドットで区切った一意の ID を選び、更新時も維持します。`axonhubVersion` はゲートウェイの基本バージョンの互換範囲、`pluginApiVersion` はプラグイン API のバージョンです。実際の接続先とモデル ID はプロバイダーの資料から正確に転記し、HTTPS と `openai` または `anthropic` を使います。認証情報は利用者がチャネルに設定します。
+配布する際は、小文字の名前をドットで区切った一意の ID を選び、更新時も維持します。`wivreVersion` はゲートウェイの基本バージョンの互換範囲、`pluginApiVersion` はプラグイン API のバージョンです。実際の接続先とモデル ID はプロバイダーの資料から正確に転記し、HTTPS と `openai` または `anthropic` を使います。認証情報は利用者がチャネルに設定します。
 
 ## 2. 検査してパッケージ化する
 
@@ -62,9 +62,9 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 ## 機能を追加する
 
-[利用枠の画面](../plugins/wivre.quota/1.0.1/)は `read_channels` を使います。[診断ログ](../plugins/wivre.diagnostics/1.0.1/)は保存件数を制限し、[フェイルオーバー通知](../plugins/wivre.alerts/1.0.1/)は重複イベントをまとめて Webhook に送ります。入口は `plugin.js`、共通モジュールは `lib/`、画面のリソースは `ui/` に置き、必要な権限と接続先だけを申請します。
+[利用枠の画面](../plugins/wivre.quota/2.0.0/)は `read_channels` を使います。[診断ログ](../plugins/wivre.diagnostics/2.0.0/)は保存件数を制限し、[フェイルオーバー通知](../plugins/wivre.alerts/2.0.0/)は重複イベントをまとめて Webhook に送ります。入口は `plugin.js`、共通モジュールは `lib/`、画面のリソースは `ui/` に置き、必要な権限と接続先だけを申請します。
 
-上限は 200 ファイルで、パッケージ全体と各ファイルはそれぞれ 5 MiB、展開後の合計は 20 MiB、ルートの `plugin.js` は 1 MiB です。旧形式が必要な場合は対応 CLI で `wivre-plugin pack-legacy ./sample ./example.provider-1.0.0.axplugin` を実行します。
+上限は 200 ファイルで、パッケージ全体と各ファイルはそれぞれ 5 MiB、展開後の合計は 20 MiB、ルートの `plugin.js` は 1 MiB です。
 
 ## 必要に応じて個別に送る
 

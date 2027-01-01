@@ -9,19 +9,12 @@ import re
 import struct
 import subprocess
 import tempfile
-from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://raw.githubusercontent.com/tinelese/wivre-plugins/main/"
-LEGACY = ROOT / "legacy"
 PACKAGES = ROOT / "packages"
-LEGACY_KEY = "cabc95ed1df3b3d60fc384da8f814fa208024ef1b7649c88cff577408183f7ad"
-CURRENT_KEY = LEGACY_KEY
-LEGACY_FILES = {
-    "registry.json": "3cd388383b6aac15d6e297141914301261e31a0d3f5e36573bd6e1159859edc0",
-    "registry.json.sig": "d9d798cb165c1897bdf9735fe5c783de38abfb4767e2a0397ed4b468b3ec9931",
-    "registry.pub": "51d02ec3920ba5e2d0b67d5aa67159ac1b571b284a8ea760f0ef1b1b3ac7d4b3",
-}
+CURRENT_KEY = "cabc95ed1df3b3d60fc384da8f814fa208024ef1b7649c88cff577408183f7ad"
+METADATA = {"registry.json", "registry.json.sig", "registry.pub"}
 MIB = 1 << 20
 MAGIC = b"WIVPLUG\x01\x00"
 HEADER = struct.Struct(">HHBII")
@@ -55,11 +48,6 @@ def unique_fields(pairs):
 
 
 def signed_index(folder, pin):
-    historical = folder == LEGACY
-    if historical:
-        for name, digest in LEGACY_FILES.items():
-            if sha256(read(folder / name, MIB)) != digest:
-                raise ValueError(f"Historical {name} changed")
     index = folder / "registry.json"
     body = read(index, MIB)
     key = decode(folder / "registry.pub", 32)
@@ -78,13 +66,11 @@ def signed_index(folder, pin):
     expires = dt.datetime.fromisoformat(data["expires"])
     if data["schemaVersion"] != 1 or generated >= expires or not data["plugins"]:
         raise ValueError(f"Invalid catalog {index}")
-    # Historical metadata is frozen. It must stay verifiable after expiry.
-    if not historical:
-        now = dt.datetime.now(dt.timezone.utc)
-        if not generated <= now < expires:
-            raise ValueError(f"Catalog outside validity window {index}")
-        if expires - now < dt.timedelta(days=30):
-            print(f"::warning::Renew the catalog before {expires.isoformat()}")
+    now = dt.datetime.now(dt.timezone.utc)
+    if not generated <= now < expires:
+        raise ValueError(f"Catalog outside validity window {index}")
+    if expires - now < dt.timedelta(days=30):
+        print(f"::warning::Renew the catalog before {expires.isoformat()}")
     return data["plugins"]
 
 
@@ -122,7 +108,7 @@ def sources():
             manifest = json.loads(read(files["manifest.json"], 5 * MIB), object_pairs_hook=unique_fields)
             pair = (plugin.name, version.name)
             if ((manifest["id"], manifest["version"]) != pair or manifest["schemaVersion"] != 1
-                    or manifest["pluginApiVersion"] != 1 or not manifest["axonhubVersion"].strip()
+                    or manifest["pluginApiVersion"] != 1 or not manifest["wivreVersion"].strip()
                     or not manifest["name"].strip()):
                 raise ValueError(f"Manifest does not match {version}")
             result[pair] = manifest, files
@@ -183,21 +169,10 @@ def verify_wivplug(data, sources):
         raise ValueError("Trailing WIVPLUG data")
 
 
-def verify_legacy(data, sources):
-    # Archive bytes have already been matched to the frozen signed SHA-256.
-    with ZipFile(io.BytesIO(data)) as package:
-        if sorted(sources) != sorted(package.namelist()):
-            raise ValueError("Historical ZIP file list differs from source")
-        for name, path in sources.items():
-            if package.read(name) != path.read_bytes():
-                raise ValueError(f"Source mismatch for {path}")
-
-
-def verify_catalog(items, source_tree, historical=False):
-    folder = LEGACY if historical else PACKAGES
-    url = BASE if historical else BASE + "packages/"
-    suffix = ".axplugin" if historical else ".wivplug"
-    check = verify_legacy if historical else verify_wivplug
+def verify_catalog(items, source_tree):
+    folder = PACKAGES
+    url = BASE + "packages/"
+    suffix = ".wivplug"
     archives, ids, versions = set(), set(), set()
     for item in items:
         ident = item["id"]
@@ -210,12 +185,12 @@ def verify_catalog(items, source_tree, historical=False):
             if pair not in source_tree or path in archives or entry["url"] != url + path.name:
                 raise ValueError(f"Unknown, repeated or misplaced package {path}")
             manifest, files = source_tree[pair]
-            if entry["axonhubVersion"] != manifest["axonhubVersion"]:
+            if entry["wivreVersion"] != manifest["wivreVersion"]:
                 raise ValueError(f"Compatibility mismatch for {path}")
             data = read(path, 5 * MIB)
             if sha256(data) != entry["sha256"]:
                 raise ValueError(f"Checksum mismatch for {path}")
-            check(data, files)
+            verify_wivplug(data, files)
             archives.add(path)
             versions.add(pair)
             print(path.relative_to(ROOT), entry["sha256"])
@@ -232,8 +207,7 @@ def distribution_files():
                 raise ValueError(f"Unexpected symbolic link {path}")
             if path.is_dir():
                 continue
-            if (path.name.lower() in LEGACY_FILES or path.suffix.lower() in {".axplugin", ".wivplug"}
-                    or path.is_relative_to(PACKAGES) or path.is_relative_to(LEGACY)):
+            if path.name.lower() in METADATA or path.suffix.lower() == ".wivplug" or path.is_relative_to(PACKAGES):
                 result.add(path)
     return result
 
@@ -241,15 +215,11 @@ def distribution_files():
 def check():
     distribution = distribution_files()
     tree = sources()
-    legacy, archived = verify_catalog(signed_index(LEGACY, LEGACY_KEY), tree, historical=True)
     current, listed = verify_catalog(signed_index(PACKAGES, CURRENT_KEY), tree)
-    if listed & archived:
-        raise ValueError("Reusing a historical version with new bytes")
-    metadata = {folder / name for folder in (PACKAGES, LEGACY) for name in LEGACY_FILES}
-    expected = current | legacy | metadata | {LEGACY / "README.md"}
+    expected = current | {PACKAGES / name for name in METADATA}
     if distribution != expected:
         raise ValueError(f"Missing or unexpected distribution files {distribution ^ expected}")
-    for ident, version in sorted(tree.keys() - listed - archived):
+    for ident, version in sorted(tree.keys() - listed):
         print("Unpublished source", ident, version)
 
 

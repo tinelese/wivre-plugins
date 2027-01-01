@@ -6,14 +6,16 @@
 
 각 릴리스의 소스를 확인하고 Wivre에 플러그인을 설치하거나 예제를 바탕으로 서명된 카탈로그를 직접 배포할 수 있습니다. **오프라인 설치는 Wivre에서 시작하세요.** 기본 카탈로그는 GitHub 연결 없이 작동하며 게이트웨이 버전에 따라 포함된 항목이 다릅니다.
 
+> 이 패키지는 Beta 31 소스의 Wivre SDK가 필요합니다. Beta 30에서는 해당 버전에 포함된 카탈로그를 사용하세요.
+
 ## 플러그인 선택
 
 | 플러그인 | 기능 및 접근 범위 | 소스 | 패키지 |
 | --- | --- | --- | --- |
-| DeepSeek | 서비스 주소와 모델을 미리 채웁니다. API 키는 사용자가 채널에서 입력합니다. | [wivre.deepseek 1.1.1](plugins/wivre.deepseek/1.1.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-1.1.1.wivplug) |
-| 할당량 개요 | `read_channels`로 보고된 가용 상태와 초기화 시각을 표시합니다. 보고되지 않은 값은 알 수 없음으로 남깁니다. | [wivre.quota 1.0.1](plugins/wivre.quota/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-1.0.1.wivplug) |
-| 장애 조치 알림 | `webhook`으로 설정한 대상에 채널 ID를 보냅니다. `target`을 비우면 알림이 중지됩니다. | [wivre.alerts 1.0.1](plugins/wivre.alerts/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-1.0.1.wivplug) |
-| 요청 진단 | 소요 시간, 토큰 수, 마스킹된 인증 정보의 식별자를 플러그인 저장소에 보관합니다. 기본 보관 목표는 20건이며 1~50건으로 설정할 수 있습니다. | [wivre.diagnostics 1.0.1](plugins/wivre.diagnostics/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-1.0.1.wivplug) |
+| DeepSeek | 서비스 주소와 모델을 미리 채웁니다. API 키는 사용자가 채널에서 입력합니다. | [wivre.deepseek 2.1.0](plugins/wivre.deepseek/2.1.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.1.0.wivplug) |
+| 할당량 개요 | `read_channels`로 보고된 가용 상태와 초기화 시각을 표시합니다. 보고되지 않은 값은 알 수 없음으로 남깁니다. | [wivre.quota 2.0.0](plugins/wivre.quota/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-2.0.0.wivplug) |
+| 장애 조치 알림 | `webhook`으로 설정한 대상에 채널 ID를 보냅니다. `target`을 비우면 알림이 중지됩니다. | [wivre.alerts 2.0.0](plugins/wivre.alerts/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-2.0.0.wivplug) |
+| 요청 진단 | 소요 시간, 토큰 수, 마스킹된 인증 정보의 식별자를 플러그인 저장소에 보관합니다. 기본 보관 목표는 20건이며 1~50건으로 설정할 수 있습니다. | [wivre.diagnostics 2.0.0](plugins/wivre.diagnostics/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-2.0.0.wivplug) |
 
 **플러그인 → 플러그인 마켓**에서 버전을 고르고 배포자, 해시, 요청 권한을 확인한 후 **설치**를 누릅니다. **설치됨**에서 설정을 확인하고 활성화하세요. DeepSeek 프리셋을 사용하려면 채널 추가 화면에서 **DeepSeek**를 선택하고 저장하기 전에 공급자 문서의 모델 ID와 대조합니다.
 
@@ -36,6 +38,5 @@ Wivre는 색인의 서명과 만료일을 확인한 다음 선택한 패키지�
 - [프리셋 만들기](docs/develop.ko-KR.md)에서는 매니페스트 하나로 요청을 보내지 않고도 결과를 확인할 수 있습니다.
 - [카탈로그 배포](docs/registry.ko-KR.md)에서는 별도 테스트 게이트웨이에서 업데이트와 롤백을 실습합니다.
 - `plugins/<id>/<version>/`에 [소스를 제출](CONTRIBUTING.ko-KR.md)합니다. [배포 디렉터리](packages/)에는 서명된 카탈로그와 버전별로 고정된 패키지가 있습니다.
-- [이전 릴리스](legacy/)에는 `.axplugin` 패키지 5개와 원래 서명된 색인이 보존되어 있습니다. 이전 URL은 과거의 디렉터리 구조를 가리키므로 출처 확인 및 복구에 사용하세요.
 
 이 예제에는 Wivre와 AxonHub의 작업이 포함되어 있습니다. [LICENSE](LICENSE)와 [NOTICE](NOTICE)를 확인하세요. 보안 문제는 [비공개 신고 절차](https://github.com/tinelese/wivre/blob/main/SECURITY.md)를 따르세요.

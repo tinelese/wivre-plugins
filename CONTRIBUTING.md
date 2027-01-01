@@ -15,7 +15,7 @@
 1. Add a new directory at `plugins/<id>/<version>/`. Use a stable lowercase dotted ID and a new semantic version. Keep every previously released version intact. Include `manifest.json`, the optional `plugin.js`, its imported modules and any `ui/` assets. Keep author notes in a root `README.md`.
 2. Credit the author, upstream source, revision, license and modifications. Document compatibility, permissions, network destinations, data retention and how to disable the behavior. Include required attribution. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 3. Describe installation on an isolated gateway, a successful operation, permission denial, expected error handling and rollback. For upgrades, use a workspace installed from the same source. Note irreversible migrations or external effects. Attach redacted evidence where useful.
-4. Open a pull request with the source and documentation. Leave `packages/` and `legacy/` unchanged. Exclude keys, private configuration, dependency caches, backups and temporary archives.
+4. Open a pull request with the source and documentation. Leave `packages/` unchanged. Exclude keys, private configuration, dependency caches, backups and temporary archives.
 
 ## How a release reaches users
 

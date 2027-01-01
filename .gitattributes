@@ -1,4 +1,3 @@
-*.axplugin binary
 *.wivplug binary
 registry.json -text
 registry.json.sig -text

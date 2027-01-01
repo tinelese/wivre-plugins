@@ -6,14 +6,16 @@
 
 Consultez le code de chaque version, installez une extension dans Wivre ou partez des exemples pour publier votre propre catalogue signé. **Pour une installation hors ligne, ouvrez Wivre.** Le catalogue intégré fonctionne sans accès à GitHub. Son contenu dépend de la version de votre passerelle.
 
+> Ces paquets nécessitent le SDK Wivre du code source de la Beta 31. Avec la Beta 30, utilisez le catalogue intégré.
+
 ## Choisir une extension
 
 | Extension | Fonction et accès | Code source | Paquet |
 | --- | --- | --- | --- |
-| DeepSeek | Renseigne l’adresse du service et les modèles. Chaque utilisateur ajoute sa clé API dans les paramètres du canal. | [wivre.deepseek 1.1.1](plugins/wivre.deepseek/1.1.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-1.1.1.wivplug) |
-| Aperçu des quotas | Utilise `read_channels` pour afficher la disponibilité signalée et la prochaine réinitialisation. L’absence de données est indiquée séparément. | [wivre.quota 1.0.1](plugins/wivre.quota/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-1.0.1.wivplug) |
-| Alertes de basculement | Utilise `webhook` pour transmettre l’identifiant du canal au destinataire configuré. Laissez `target` vide pour couper les alertes. | [wivre.alerts 1.0.1](plugins/wivre.alerts/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-1.0.1.wivplug) |
-| Diagnostic des requêtes | Conserve les durées, le nombre de jetons et les identifiants masqués dans le stockage de l’extension. Le journal vise 20 entrées par défaut, avec un réglage de 1 à 50. | [wivre.diagnostics 1.0.1](plugins/wivre.diagnostics/1.0.1/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-1.0.1.wivplug) |
+| DeepSeek | Renseigne l’adresse du service et les modèles. Chaque utilisateur ajoute sa clé API dans les paramètres du canal. | [wivre.deepseek 2.1.0](plugins/wivre.deepseek/2.1.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.deepseek-2.1.0.wivplug) |
+| Aperçu des quotas | Utilise `read_channels` pour afficher la disponibilité signalée et la prochaine réinitialisation. L’absence de données est indiquée séparément. | [wivre.quota 2.0.0](plugins/wivre.quota/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.quota-2.0.0.wivplug) |
+| Alertes de basculement | Utilise `webhook` pour transmettre l’identifiant du canal au destinataire configuré. Laissez `target` vide pour couper les alertes. | [wivre.alerts 2.0.0](plugins/wivre.alerts/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.alerts-2.0.0.wivplug) |
+| Diagnostic des requêtes | Conserve les durées, le nombre de jetons et les identifiants masqués dans le stockage de l’extension. Le journal vise 20 entrées par défaut, avec un réglage de 1 à 50. | [wivre.diagnostics 2.0.0](plugins/wivre.diagnostics/2.0.0/) | [`.wivplug`](https://raw.githubusercontent.com/tinelese/wivre-plugins/main/packages/wivre.diagnostics-2.0.0.wivplug) |
 
 Ouvrez **Extensions → Catalogue d’extensions** et sélectionnez une version. Vérifiez l’éditeur, l’empreinte et les autorisations demandées, puis cliquez sur **Installer**. Contrôlez la configuration et activez l’extension dans **Installées**. Pour le préréglage DeepSeek, commencez à ajouter un canal et sélectionnez **DeepSeek**. Vérifiez les identifiants des modèles dans la documentation du fournisseur avant d’enregistrer.
 
@@ -36,6 +38,5 @@ Wivre vérifie la signature et la validité de l’index, puis le SHA-256 du paq
 - [Créez un préréglage](docs/develop.fr-FR.md) avec un seul manifeste et prévisualisez-le sans envoyer de requête.
 - [Hébergez un catalogue](docs/registry.fr-FR.md) et testez la mise à jour et le retour à la version précédente sur une passerelle dédiée.
 - [Proposez du code source](CONTRIBUTING.fr-FR.md) dans `plugins/<id>/<version>/`. Le [dossier de distribution](packages/) contient le catalogue signé et les paquets immuables.
-- Les [archives historiques](legacy/) conservent cinq paquets `.axplugin` et l’index signé d’origine. Les anciennes URL correspondent à l’arborescence précédente. Utilisez ces archives pour vérifier la provenance des fichiers et restaurer une installation.
 
 Les exemples reprennent des travaux de Wivre et d’AxonHub. Consultez [LICENSE](LICENSE) et [NOTICE](NOTICE). Pour toute question de sécurité, suivez la [procédure de signalement privé](https://github.com/tinelese/wivre/blob/main/SECURITY.md).

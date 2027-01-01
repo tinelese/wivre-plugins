@@ -69,4 +69,4 @@ wivre-plugin publish ./release-2 https://plugins.example.org/catalog \
 
 - **Signature rejected.** Check that the index and signature belong together and the public key matches. Compare the served bytes with your release files.
 - **Missing version.** Check the gateway clock, expiration, compatibility range, URL and package digest.
-- **Source conflict.** Keep the installation intact. Compare the source ID, URL, key and original installation method. The [archived snapshot](../legacy/) records earlier package identities. Its signed URLs point to the former layout.
+- **Source conflict.** Keep the installation intact. Compare the source ID, URL, key and original installation method.

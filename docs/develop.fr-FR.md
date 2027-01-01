@@ -22,7 +22,7 @@ Comparez le fichier `sample/manifest.json` généré à cet exemple. Gardez l’
   "id": "example.provider",
   "name": "My provider",
   "version": "1.0.0",
-  "axonhubVersion": "^1.0.0",
+  "wivreVersion": "^1.0.0",
   "pluginApiVersion": 1,
   "providers": [
     {
@@ -36,7 +36,7 @@ Comparez le fichier `sample/manifest.json` généré à cet exemple. Gardez l’
 }
 ```
 
-Avant la diffusion, choisissez un identifiant unique en minuscules dont les segments sont séparés par des points. Conservez-le d’une version à l’autre. `axonhubVersion` indique la plage des versions de base compatibles de la passerelle et `pluginApiVersion` la version de l’API de l’extension. Pour un vrai fournisseur, recopiez l’adresse HTTPS et les identifiants exacts des modèles depuis sa documentation. Choisissez le protocole `openai` ou `anthropic`. L’utilisateur saisit ses identifiants dans les paramètres du canal.
+Avant la diffusion, choisissez un identifiant unique en minuscules dont les segments sont séparés par des points. Conservez-le d’une version à l’autre. `wivreVersion` indique la plage des versions de base compatibles de la passerelle et `pluginApiVersion` la version de l’API de l’extension. Pour un vrai fournisseur, recopiez l’adresse HTTPS et les identifiants exacts des modèles depuis sa documentation. Choisissez le protocole `openai` ou `anthropic`. L’utilisateur saisit ses identifiants dans les paramètres du canal.
 
 ## 2. Vérifier et créer le paquet
 
@@ -62,9 +62,9 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 ## Enrichir l’exemple
 
-La [vue des quotas](../plugins/wivre.quota/1.0.1/) utilise `read_channels`. Le [journal de diagnostic](../plugins/wivre.diagnostics/1.0.1/) limite le nombre d’entrées. Les [alertes de basculement](../plugins/wivre.alerts/1.0.1/) regroupent les événements répétés avant d’appeler un webhook. Placez le point d’entrée dans `plugin.js`, les modules partagés dans `lib/` et les ressources de l’interface dans `ui/`. Demandez uniquement les autorisations et les destinations réseau utiles.
+La [vue des quotas](../plugins/wivre.quota/2.0.0/) utilise `read_channels`. Le [journal de diagnostic](../plugins/wivre.diagnostics/2.0.0/) limite le nombre d’entrées. Les [alertes de basculement](../plugins/wivre.alerts/2.0.0/) regroupent les événements répétés avant d’appeler un webhook. Placez le point d’entrée dans `plugin.js`, les modules partagés dans `lib/` et les ressources de l’interface dans `ui/`. Demandez uniquement les autorisations et les destinations réseau utiles.
 
-La passerelle accepte jusqu’à 200 fichiers, 5 Mio par paquet et par fichier, 20 Mio après décompression et 1 Mio pour le fichier `plugin.js` à la racine. Pour une ancienne passerelle, utilisez une CLI compatible et lancez `wivre-plugin pack-legacy ./sample ./example.provider-1.0.0.axplugin`.
+La passerelle accepte jusqu’à 200 fichiers, 5 Mio par paquet et par fichier, 20 Mio après décompression et 1 Mio pour le fichier `plugin.js` à la racine.
 
 ## Transfert privé facultatif
 

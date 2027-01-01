@@ -64,9 +64,7 @@ def check():
             for kind, example in examples:
                 if kind == "json":
                     json.loads(example)
-    archive = ROOT / "legacy/README.md"
-    check_links(archive, archive.read_text())
-    print(f"Checked {len(PAGES)} guides in {len(LOCALES)} languages and the recovery archive")
+    print(f"Checked {len(PAGES)} guides in {len(LOCALES)} languages")
 
 
 if __name__ == "__main__":

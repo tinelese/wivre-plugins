@@ -22,7 +22,7 @@ wivre-plugin init ./sample example.provider
   "id": "example.provider",
   "name": "My provider",
   "version": "1.0.0",
-  "axonhubVersion": "^1.0.0",
+  "wivreVersion": "^1.0.0",
   "pluginApiVersion": 1,
   "providers": [
     {
@@ -36,7 +36,7 @@ wivre-plugin init ./sample example.provider
 }
 ```
 
-正式分发前，用自己的命名空间选一个小写、以点分段的唯一 ID，后续版本沿用它。`axonhubVersion` 是清单中约定的网关基础版本兼容范围，`pluginApiVersion` 标识插件接口版本。接入真实服务时，按供应商文档填写 HTTPS 地址和准确的模型 ID，选择 `openai` 或 `anthropic` 协议。用户在渠道中自行填写密钥。
+正式分发前，用自己的命名空间选一个小写、以点分段的唯一 ID，后续版本沿用它。`wivreVersion` 是清单中约定的网关基础版本兼容范围，`pluginApiVersion` 标识插件接口版本。接入真实服务时，按供应商文档填写 HTTPS 地址和准确的模型 ID，选择 `openai` 或 `anthropic` 协议。用户在渠道中自行填写密钥。
 
 ## 2. 检查与打包
 
@@ -62,9 +62,9 @@ wivre-plugin verify ./example.provider-1.0.0.wivplug SHA256
 
 ## 继续开发
 
-[额度页](../plugins/wivre.quota/1.0.1/)用 `read_channels` 读取渠道信息，[诊断插件](../plugins/wivre.diagnostics/1.0.1/)限制历史记录条数，[故障转移提醒](../plugins/wivre.alerts/1.0.1/)合并重复事件后发送 Webhook。把入口放在 `plugin.js`，复用模块放在 `lib/`，页面资源放在 `ui/`。只申请实际需要的权限和联网目标。
+[额度页](../plugins/wivre.quota/2.0.0/)用 `read_channels` 读取渠道信息，[诊断插件](../plugins/wivre.diagnostics/2.0.0/)限制历史记录条数，[故障转移提醒](../plugins/wivre.alerts/2.0.0/)合并重复事件后发送 Webhook。把入口放在 `plugin.js`，复用模块放在 `lib/`，页面资源放在 `ui/`。只申请实际需要的权限和联网目标。
 
-网关最多接受 200 个文件。包和单文件各不超过 5 MiB，解压总量不超过 20 MiB，根目录 `plugin.js` 不超过 1 MiB。旧网关如需原格式，可用支持兼容导出的 CLI 执行 `wivre-plugin pack-legacy ./sample ./example.provider-1.0.0.axplugin`。
+网关最多接受 200 个文件。包和单文件各不超过 5 MiB，解压总量不超过 20 MiB，根目录 `plugin.js` 不超过 1 MiB。
 
 ## 可选的私下传输
 

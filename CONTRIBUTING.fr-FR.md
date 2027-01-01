@@ -15,7 +15,7 @@
 1. Créez le dossier `plugins/<id>/<version>/`. Choisissez un identifiant stable en minuscules avec des segments séparés par des points et une nouvelle version sémantique. Préservez toutes les versions publiées. Incluez `manifest.json` et, si nécessaire, `plugin.js`, ses modules importés et les ressources de `ui/`. Vous pouvez ajouter des notes dans un `README.md` à la racine de la version.
 2. Précisez l’auteur, le projet d’origine, la révision, la licence et les modifications. Documentez la compatibilité, les autorisations, les destinations réseau, la conservation des données et la désactivation de la fonction. Conservez les mentions obligatoires. Consultez [LICENSE](LICENSE) et [NOTICE](NOTICE).
 3. Décrivez l’installation sur une passerelle isolée, le fonctionnement normal, le refus des autorisations, la gestion des erreurs et le retour à la version précédente. Testez les mises à jour à partir de la même source. Signalez les migrations irréversibles et les effets externes. Joignez des résultats expurgés si nécessaire.
-4. Ouvrez une demande de fusion avec le code source et la documentation. Laissez `packages/` et `legacy/` intacts. Excluez les clés, la configuration privée, les caches de dépendances, les sauvegardes et les archives temporaires.
+4. Ouvrez une demande de fusion avec le code source et la documentation. Laissez `packages/` intacts. Excluez les clés, la configuration privée, les caches de dépendances, les sauvegardes et les archives temporaires.
 
 ## Déroulement d’une publication
 
