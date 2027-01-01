@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "wivre.deepseek",
+  "name": "DeepSeek",
+  "description": "OpenAI-compatible channel preset. Add your own API key in Channels. Verify model IDs with your provider.",
+  "version": "1.0.0",
+  "axonhubVersion": "^1.0.0",
+  "pluginApiVersion": 1,
+  "providers": [
+    {
+      "id": "chat",
+      "protocol": "openai",
+      "name": "DeepSeek",
+      "baseURL": "https://api.deepseek.com/v1",
+      "models": [
+        "deepseek-chat"
+      ]
+    }
+  ]
+}
