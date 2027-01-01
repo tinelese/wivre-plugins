@@ -8,7 +8,7 @@
 
 In Wivre, open **Plugins → Plugin market**. Check the permissions, select **Install**, then configure and enable the plugin under **Installed**.
 
-> **Beta 30** users should install from the built-in market. The files below require the **Beta 31 source preview**.
+> Use the `.wivplug` packages below with **Beta 31** or later. On **Beta 30**, install from the built-in market.
 
 | Plugin | What it does | Package |
 | --- | --- | --- |

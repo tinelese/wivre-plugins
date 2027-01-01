@@ -8,7 +8,7 @@
 
 Ouvrez **Extensions → Catalogue**, vérifiez les autorisations puis cliquez sur **Installer**. Configurez et activez l’extension dans la liste des extensions installées.
 
-> Pour la **Beta 30**, utilisez le catalogue intégré. Les fichiers ci-dessous nécessitent la **préversion Beta 31 compilée à partir des sources**.
+> Ces paquets `.wivplug` nécessitent la **Beta 31** ou une version ultérieure. Avec la **Beta 30**, installez les extensions depuis le catalogue intégré.
 
 | Extension | Fonction et autorisations | Paquet |
 | --- | --- | --- |

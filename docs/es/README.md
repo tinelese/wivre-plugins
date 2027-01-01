@@ -8,7 +8,7 @@
 
 Abre **Complementos → Mercado**, revisa los permisos y elige **Instalar**. Configura y activa el complemento en **Instalados**.
 
-> En **Beta 30** usa el catálogo integrado. Los archivos siguientes requieren la **versión preliminar de Beta 31 compilada desde el código fuente**.
+> Los paquetes `.wivplug` de esta página requieren **Beta 31** o posterior. En **Beta 30**, instala los complementos desde el catálogo integrado.
 
 | Complemento | Función y permisos | Paquete |
 | --- | --- | --- |
